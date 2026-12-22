@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "anchor": "2026-12-28",
+  "ring": [
+    "Sơn",
+    "Minh",
+    "Giang",
+    "Lâm",
+    "Dũng",
+    "Nga",
+    "Tâm",
+    "Vinh",
+    "Hải",
+    "Phong",
+    "Khoa"
+  ],
+  "sub_only": [],
+  "service": {},
+  "relief": {
+    "Vinh": 15.0
+  },
+  "relief_steps": {
+    "Vinh": [
+      {
+        "from": "2026-12-28",
+        "percent": 15.0
+      }
+    ]
+  },
+  "sub_periods": [],
+  "boosts": [],
+  "needs_support": [
+    "Minh",
+    "Dũng",
+    "Khoa"
+  ],
+  "weekend_weight": 1.5,
+  "holiday_weight": 2.0,
+  "main_order": "classic",
+  "inherit_pct": 50.0,
+  "holidays": [
+    "2027-01-01",
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10",
+    "2027-04-16",
+    "2027-04-30",
+    "2027-05-01",
+    "2027-09-02"
+  ],
+  "holiday_names": {
+    "2027-01-01": "Tết Dương lịch",
+    "2027-02-04": "Tết Nguyên đán",
+    "2027-02-05": "Tết Nguyên đán",
+    "2027-02-06": "Tết Nguyên đán",
+    "2027-02-07": "Tết Nguyên đán",
+    "2027-02-08": "Tết Nguyên đán",
+    "2027-02-09": "Tết Nguyên đán",
+    "2027-02-10": "Tết Nguyên đán",
+    "2027-04-16": "Giỗ Tổ Hùng Vương",
+    "2027-04-30": "30/4 – 1/5",
+    "2027-05-01": "30/4 – 1/5",
+    "2027-09-02": "Quốc khánh"
+  },
+  "holiday_long": [
+    "2027-02-04",
+    "2027-02-05",
+    "2027-02-06",
+    "2027-02-07",
+    "2027-02-08",
+    "2027-02-09",
+    "2027-02-10"
+  ],
+  "holiday_long_bonus": {},
+  "absences": [
+    {
+      "name": "Giang",
+      "from": "2026-12-28",
+      "to": "2027-03-28",
+      "note": "Đi học 3 tháng",
+      "kind": "study"
+    },
+    {
+      "name": "Hải",
+      "from": "2026-12-28",
+      "to": "2027-03-28",
+      "note": "Đi học 3 tháng",
+      "kind": "study"
+    }
+  ],
+  "bonus": {},
+  "weeks": [
+    {
+      "monday": "2026-10-05",
+      "main": [
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng"
+      ],
+      "turn": [
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng"
+      ],
+      "sub": [
+        [
+          "Sơn",
+          "Minh"
+        ],
+        [
+          "Giang",
+          "Yến"
+        ],
+        [
+          "Vinh",
+          "Lâm"
+        ],
+        [
+          "Nga",
+          "Yến"
+        ],
+        [
+          "Hải",
+          "Sơn"
+        ],
+        [
+          "Lâm",
+          "Phong"
+        ],
+        [
+          "Khoa",
+          "Giang"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-10-12",
+      "main": [
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga"
+      ],
+      "turn": [
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga"
+      ],
+      "sub": [
+        [
+          "Vinh",
+          "Nga"
+        ],
+        [
+          "Dũng",
+          "Phong"
+        ],
+        [
+          "Minh",
+          "Khoa"
+        ],
+        [
+          "Giang",
+          "Vinh"
+        ],
+        [
+          "Hải",
+          "Yến"
+        ],
+        [
+          "Dũng",
+          "Lâm"
+        ],
+        [
+          "Yến",
+          "Giang"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-10-19",
+      "main": [
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm"
+      ],
+      "turn": [
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm"
+      ],
+      "sub": [
+        [
+          "Tâm",
+          "Yến"
+        ],
+        [
+          "Lâm",
+          "Nga"
+        ],
+        [
+          "Dũng",
+          "Phong"
+        ],
+        [
+          "Minh",
+          "Vinh"
+        ],
+        [
+          "Nga",
+          "Yến"
+        ],
+        [
+          "Dũng",
+          "Giang"
+        ],
+        [
+          "Sơn",
+          "Hải"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-10-26",
+      "main": [
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh"
+      ],
+      "turn": [
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh"
+      ],
+      "sub": [
+        [
+          "Yến",
+          "Nga"
+        ],
+        [
+          "Sơn",
+          "Lâm"
+        ],
+        [
+          "Lâm",
+          "Khoa"
+        ],
+        [
+          "Dũng",
+          "Minh"
+        ],
+        [
+          "Tâm",
+          "Khoa"
+        ],
+        [
+          "Yến",
+          "Phong"
+        ],
+        [
+          "Sơn",
+          "Giang"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-11-02",
+      "main": [
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải"
+      ],
+      "turn": [
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Hải"
+      ],
+      "sub": [
+        [
+          "Dũng",
+          "Minh"
+        ],
+        [
+          "Lâm",
+          "Tâm"
+        ],
+        [
+          "Nga",
+          "Dũng"
+        ],
+        [
+          "Lâm",
+          "Tâm"
+        ],
+        [
+          "Vinh",
+          "Hải"
+        ],
+        [
+          "Vinh",
+          "Sơn"
+        ],
+        [
+          "Nga",
+          "Giang"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-11-09",
+      "main": [
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong"
+      ],
+      "turn": [
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong"
+      ],
+      "sub": [
+        [
+          "Hải",
+          "Sơn"
+        ],
+        [
+          "Hải",
+          "Vinh"
+        ],
+        [
+          "Tâm",
+          "Dũng"
+        ],
+        [
+          "Hải",
+          "Vinh"
+        ],
+        [
+          "Nga",
+          "Tâm"
+        ],
+        [
+          "Phong",
+          "Dũng"
+        ],
+        [
+          "Tâm",
+          "Minh"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-11-16",
+      "main": [
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa"
+      ],
+      "turn": [
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn",
+        "Khoa"
+      ],
+      "sub": [
+        [
+          "Hải",
+          "Lâm"
+        ],
+        [
+          "Vinh",
+          "Tâm"
+        ],
+        [
+          "Giang",
+          "Sơn"
+        ],
+        [
+          "Khoa",
+          "Hải"
+        ],
+        [
+          "Phong",
+          "Vinh"
+        ],
+        [
+          "Giang",
+          "Phong"
+        ],
+        [
+          "Tâm",
+          "Lâm"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-11-23",
+      "main": [
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn"
+      ],
+      "turn": [
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh",
+        "Sơn"
+      ],
+      "sub": [
+        [
+          "Vinh",
+          "Minh"
+        ],
+        [
+          "Phong",
+          "Hải"
+        ],
+        [
+          "Nga",
+          "Giang"
+        ],
+        [
+          "Nga",
+          "Minh"
+        ],
+        [
+          "Phong",
+          "Dũng"
+        ],
+        [
+          "Dũng",
+          "Hải"
+        ],
+        [
+          "Vinh",
+          "Khoa"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-11-30",
+      "main": [
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh"
+      ],
+      "turn": [
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang",
+        "Minh"
+      ],
+      "sub": [
+        [
+          "Minh",
+          "Giang"
+        ],
+        [
+          "Phong",
+          "Hải"
+        ],
+        [
+          "Vinh",
+          "Dũng"
+        ],
+        [
+          "Hải",
+          "Sơn"
+        ],
+        [
+          "Khoa",
+          "Vinh"
+        ],
+        [
+          "Sơn",
+          "Khoa"
+        ],
+        [
+          "Nga",
+          "Tâm"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-12-07",
+      "main": [
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang"
+      ],
+      "turn": [
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Giang"
+      ],
+      "sub": [
+        [
+          "Khoa",
+          "Minh"
+        ],
+        [
+          "Lâm",
+          "Dũng"
+        ],
+        [
+          "Phong",
+          "Giang"
+        ],
+        [
+          "Sơn",
+          "Phong"
+        ],
+        [
+          "Vinh",
+          "Nga"
+        ],
+        [
+          "Tâm",
+          "Minh"
+        ],
+        [
+          "Hải",
+          "Khoa"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-12-14",
+      "main": [
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm"
+      ],
+      "turn": [
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm"
+      ],
+      "sub": [
+        [
+          "Sơn",
+          "Tâm"
+        ],
+        [
+          "Minh",
+          "Giang"
+        ],
+        [
+          "Khoa",
+          "Minh"
+        ],
+        [
+          "Phong",
+          "Giang"
+        ],
+        [
+          "Sơn",
+          "Hải"
+        ],
+        [
+          "Lâm",
+          "Khoa"
+        ],
+        [
+          "Sơn",
+          "Vinh"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-12-21",
+      "main": [
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Lâm",
+        "Nga",
+        "Dũng"
+      ],
+      "turn": [
+        "Khoa",
+        "Phong",
+        "Hải",
+        "Vinh",
+        "Tâm",
+        "Nga",
+        "Dũng"
+      ],
+      "sub": [
+        [
+          "Giang",
+          "Tâm"
+        ],
+        [
+          "Nga",
+          "Sơn"
+        ],
+        [
+          "Khoa",
+          "Minh"
+        ],
+        [
+          "Giang",
+          "Hải"
+        ],
+        [
+          "Sơn",
+          "Dũng"
+        ],
+        [
+          "Minh",
+          "Phong"
+        ],
+        [
+          "Lâm",
+          "Khoa"
+        ]
+      ],
+      "legacy": true,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2026-12-28",
+      "main": [
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh",
+        "Tâm",
+        "Nga"
+      ],
+      "turn": [
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh",
+        "Tâm",
+        "Nga"
+      ],
+      "sub": [
+        [
+          "Nga",
+          "Tâm"
+        ],
+        [
+          "Dũng",
+          "Vinh"
+        ],
+        [
+          "Tâm",
+          "Lâm"
+        ],
+        [
+          "Minh",
+          "Nga"
+        ],
+        [
+          "Lâm",
+          "Dũng"
+        ],
+        [
+          "Minh",
+          "Sơn"
+        ],
+        [
+          "Phong",
+          "Khoa"
+        ]
+      ],
+      "legacy": false,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2027-01-04",
+      "main": [
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh",
+        "Tâm"
+      ],
+      "turn": [
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh",
+        "Tâm"
+      ],
+      "sub": [
+        [
+          "Vinh",
+          "Dũng"
+        ],
+        [
+          "Nga",
+          "Tâm"
+        ],
+        [
+          "Phong",
+          "Dũng"
+        ],
+        [
+          "Lâm",
+          "Nga"
+        ],
+        [
+          "Minh",
+          "Tâm"
+        ],
+        [
+          "Dũng",
+          "Sơn"
+        ],
+        [
+          "Phong",
+          "Minh"
+        ]
+      ],
+      "legacy": false,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2027-01-11",
+      "main": [
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh"
+      ],
+      "turn": [
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong",
+        "Vinh"
+      ],
+      "sub": [
+        [
+          "Sơn",
+          "Nga"
+        ],
+        [
+          "Khoa",
+          "Vinh"
+        ],
+        [
+          "Tâm",
+          "Phong"
+        ],
+        [
+          "Dũng",
+          "Nga"
+        ],
+        [
+          "Lâm",
+          "Vinh"
+        ],
+        [
+          "Minh",
+          "Tâm"
+        ],
+        [
+          "Lâm",
+          "Khoa"
+        ]
+      ],
+      "legacy": false,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2027-01-18",
+      "main": [
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong"
+      ],
+      "turn": [
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa",
+        "Phong"
+      ],
+      "sub": [
+        [
+          "Tâm",
+          "Minh"
+        ],
+        [
+          "Phong",
+          "Sơn"
+        ],
+        [
+          "Khoa",
+          "Nga"
+        ],
+        [
+          "Tâm",
+          "Vinh"
+        ],
+        [
+          "Dũng",
+          "Phong"
+        ],
+        [
+          "Lâm",
+          "Nga"
+        ],
+        [
+          "Sơn",
+          "Dũng"
+        ]
+      ],
+      "legacy": false,
+      "attempt": 0,
+      "note": ""
+    },
+    {
+      "monday": "2027-01-25",
+      "main": [
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa"
+      ],
+      "turn": [
+        "Tâm",
+        "Nga",
+        "Dũng",
+        "Lâm",
+        "Minh",
+        "Sơn",
+        "Khoa"
+      ],
+      "sub": [
+        [
+          "Khoa",
+          "Lâm"
+        ],
+        [
+          "Vinh",
+          "Minh"
+        ],
+        [
+          "Sơn",
+          "Tâm"
+        ],
+        [
+          "Khoa",
+          "Phong"
+        ],
+        [
+          "Nga",
+          "Vinh"
+        ],
+        [
+          "Dũng",
+          "Tâm"
+        ],
+        [
+          "Minh",
+          "Nga"
+        ]
+      ],
+      "legacy": false,
+      "attempt": 0,
+      "note": ""
+    }
+  ],
+  "changes": [],
+  "debts": []
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b6ff0"/>
+      <stop offset="1" stop-color="#1a3fae"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb43a"/>
+      <stop offset="1" stop-color="#f08c00"/>
+    </linearGradient>
+  </defs>
+  <!-- nền bo góc theo lưới biểu tượng macOS -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+  <!-- tờ lịch -->
+  <rect x="238" y="262" width="548" height="520" rx="64" fill="#0f2a7a" opacity=".28" transform="translate(0 16)"/>
+  <rect x="238" y="262" width="548" height="520" rx="64" fill="#fff"/>
+  <path d="M238 326a64 64 0 0 1 64-64h420a64 64 0 0 1 64 64v74H238z" fill="url(#band)"/>
+  <!-- khoen lịch -->
+  <rect x="356" y="212" width="44" height="116" rx="22" fill="#fff" stroke="#1a3fae" stroke-width="12"/>
+  <rect x="624" y="212" width="44" height="116" rx="22" fill="#fff" stroke="#1a3fae" stroke-width="12"/>
+  <!-- lưới ngày: hai cột cuối là ngày nghỉ -->
+  <g fill="#c9d6fb">
+    <rect x="290" y="448" width="72" height="72" rx="18"/><rect x="386" y="448" width="72" height="72" rx="18"/>
+    <rect x="482" y="448" width="72" height="72" rx="18"/>
+    <rect x="290" y="544" width="72" height="72" rx="18"/><rect x="482" y="544" width="72" height="72" rx="18"/>
+    <rect x="290" y="640" width="72" height="72" rx="18"/><rect x="386" y="640" width="72" height="72" rx="18"/>
+  </g>
+  <g fill="#ffd591">
+    <rect x="578" y="448" width="72" height="72" rx="18"/><rect x="674" y="448" width="72" height="72" rx="18"/>
+    <rect x="578" y="544" width="72" height="72" rx="18"/>
+  </g>
+  <!-- ca trực được chọn -->
+  <rect x="386" y="544" width="72" height="72" rx="18" fill="#2456d6"/>
+  <path d="M404 581l14 14 24-28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- huy hiệu xoay vòng -->
+  <circle cx="712" cy="712" r="118" fill="#1a3fae" stroke="#fff" stroke-width="18"/>
+  <g fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M654 700a60 60 0 0 1 104-28"/><path d="M762 640v36h-36"/>
+    <path d="M770 724a60 60 0 0 1-104 28"/><path d="M662 784v-36h36"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xếp lịch trực</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav id="nav">
+    <h1><img src="logo.svg" alt="" width="34" height="34">Xếp lịch trực</h1>
+    <button data-tab="lich">Lịch trực</button>
+    <button data-tab="canbo">Cán bộ &amp; nghỉ phép</button>
+    <button data-tab="thongke">Thống kê điểm</button>
+    <button data-tab="nhatky">Nhật ký đổi ca</button>
+    <button data-tab="caidat">Cài đặt</button>
+    <button data-tab="hotro">Hỗ trợ</button>
+  </nav>
+  <main id="main"></main>
+  <div id="wizard"></div>
+  <div id="print-area"></div>
+  <div id="toast" hidden></div>
+  <div id="modal" hidden>
+    <div class="modal-box">
+      <p id="modal-text"></p>
+      <div class="row end">
+        <button data-modal="no">Huỷ</button>
+        <button data-modal="yes" class="danger">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

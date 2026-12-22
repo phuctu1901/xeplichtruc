@@ -1,0 +1,14 @@
+[
+ {"thu2": "2026-10-05", "chinh": ["Khoa", "Phong", "Hải", "Vinh", "Tâm", "Nga", "Dũng"], "phu": [["Sơn", "Minh"], ["Giang", "Yến"], ["Vinh", "Lâm"], ["Nga", "Yến"], ["Hải", "Sơn"], ["Lâm", "Phong"], ["Khoa", "Giang"]]},
+ {"thu2": "2026-10-12", "chinh": ["Sơn", "Khoa", "Phong", "Hải", "Vinh", "Tâm", "Nga"], "phu": [["Vinh", "Nga"], ["Dũng", "Phong"], ["Minh", "Khoa"], ["Giang", "Vinh"], ["Hải", "Yến"], ["Dũng", "Lâm"], ["Yến", "Giang"]]},
+ {"thu2": "2026-10-19", "chinh": ["Minh", "Sơn", "Khoa", "Phong", "Hải", "Vinh", "Tâm"], "phu": [["Tâm", "Yến"], ["Lâm", "Nga"], ["Dũng", "Phong"], ["Minh", "Vinh"], ["Nga", "Yến"], ["Dũng", "Giang"], ["Sơn", "Hải"]]},
+ {"thu2": "2026-10-26", "chinh": ["Giang", "Minh", "Sơn", "Khoa", "Phong", "Hải", "Vinh"], "phu": [["Yến", "Nga"], ["Sơn", "Lâm"], ["Lâm", "Khoa"], ["Dũng", "Minh"], ["Tâm", "Khoa"], ["Yến", "Phong"], ["Sơn", "Giang"]]},
+ {"thu2": "2026-11-02", "chinh": ["Lâm", "Giang", "Minh", "Sơn", "Khoa", "Phong", "Hải"], "phu": [["Dũng", "Minh"], ["Lâm", "Tâm"], ["Nga", "Dũng"], ["Lâm", "Tâm"], ["Vinh", "Hải"], ["Vinh", "Sơn"], ["Nga", "Giang"]]},
+ {"thu2": "2026-11-09", "chinh": ["Dũng", "Lâm", "Giang", "Minh", "Sơn", "Khoa", "Phong"], "phu": [["Hải", "Sơn"], ["Hải", "Vinh"], ["Tâm", "Dũng"], ["Hải", "Vinh"], ["Nga", "Tâm"], ["Phong", "Dũng"], ["Tâm", "Minh"]]},
+ {"thu2": "2026-11-16", "chinh": ["Nga", "Dũng", "Lâm", "Giang", "Minh", "Sơn", "Khoa"], "phu": [["Hải", "Lâm"], ["Vinh", "Tâm"], ["Giang", "Sơn"], ["Khoa", "Hải"], ["Phong", "Vinh"], ["Giang", "Phong"], ["Tâm", "Lâm"]]},
+ {"thu2": "2026-11-23", "chinh": ["Tâm", "Nga", "Dũng", "Lâm", "Giang", "Minh", "Sơn"], "phu": [["Vinh", "Minh"], ["Phong", "Hải"], ["Nga", "Giang"], ["Nga", "Minh"], ["Phong", "Dũng"], ["Dũng", "Hải"], ["Vinh", "Khoa"]]},
+ {"thu2": "2026-11-30", "chinh": ["Vinh", "Tâm", "Nga", "Dũng", "Lâm", "Giang", "Minh"], "phu": [["Minh", "Giang"], ["Phong", "Hải"], ["Vinh", "Dũng"], ["Hải", "Sơn"], ["Khoa", "Vinh"], ["Sơn", "Khoa"], ["Nga", "Tâm"]]},
+ {"thu2": "2026-12-07", "chinh": ["Hải", "Vinh", "Tâm", "Nga", "Dũng", "Lâm", "Giang"], "phu": [["Khoa", "Minh"], ["Lâm", "Dũng"], ["Phong", "Giang"], ["Sơn", "Phong"], ["Vinh", "Nga"], ["Tâm", "Minh"], ["Hải", "Khoa"]]},
+ {"thu2": "2026-12-14", "chinh": ["Phong", "Hải", "Vinh", "Tâm", "Nga", "Dũng", "Lâm"], "phu": [["Sơn", "Tâm"], ["Minh", "Giang"], ["Khoa", "Minh"], ["Phong", "Giang"], ["Sơn", "Hải"], ["Lâm", "Khoa"], ["Sơn", "Vinh"]]},
+ {"thu2": "2026-12-21", "chinh": ["Khoa", "Phong", "Hải", "Vinh", "Lâm", "Nga", "Dũng"], "phu": [["Giang", "Tâm"], ["Nga", "Sơn"], ["Khoa", "Minh"], ["Giang", "Hải"], ["Sơn", "Dũng"], ["Minh", "Phong"], ["Lâm", "Khoa"]]}
+]

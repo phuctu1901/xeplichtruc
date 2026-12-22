@@ -1,0 +1,13 @@
+# Dữ liệu riêng của đơn vị: không đưa lên kho mã (xem docs/thuat-toan.md, mục "Dữ liệu mẫu và dữ liệu riêng")
+/du-lieu-rieng/
+
+# Gói đã build; bản build có thể mang dữ liệu riêng
+/dist-win/
+
+# Sản phẩm build
+/src-tauri/target/
+/src-tauri/gen/schemas/
+
+__pycache__/
+*.pyc
+.DS_Store

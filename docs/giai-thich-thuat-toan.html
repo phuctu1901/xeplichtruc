@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phần mềm xếp lịch trực như thế nào · XepLichTruc</title>
+<meta name="description" content="Giải thích các luật xếp lịch trực, thuật toán chọn người cho từng ca, các bài kiểm thử và số đo chất lượng của phần mềm XepLichTruc.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYjZmZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWEzZmFlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiYW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmYjQzYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmMDhjMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDwhLS0gbuG7gW4gYm8gZ8OzYyB0aGVvIGzGsOG7m2kgYmnhu4N1IHTGsOG7o25nIG1hY09TIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iODI0IiBoZWlnaHQ9IjgyNCIgcng9IjE4NiIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIHThu50gbOG7i2NoIC0tPgogIDxyZWN0IHg9IjIzOCIgeT0iMjYyIiB3aWR0aD0iNTQ4IiBoZWlnaHQ9IjUyMCIgcng9IjY0IiBmaWxsPSIjMGYyYTdhIiBvcGFjaXR5PSIuMjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTYpIi8+CiAgPHJlY3QgeD0iMjM4IiB5PSIyNjIiIHdpZHRoPSI1NDgiIGhlaWdodD0iNTIwIiByeD0iNjQiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNMjM4IDMyNmE2NCA2NCAwIDAgMSA2NC02NGg0MjBhNjQgNjQgMCAwIDEgNjQgNjR2NzRIMjM4eiIgZmlsbD0idXJsKCNiYW5kKSIvPgogIDwhLS0ga2hvZW4gbOG7i2NoIC0tPgogIDxyZWN0IHg9IjM1NiIgeT0iMjEyIiB3aWR0aD0iNDQiIGhlaWdodD0iMTE2IiByeD0iMjIiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFhM2ZhZSIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDxyZWN0IHg9IjYyNCIgeT0iMjEyIiB3aWR0aD0iNDQiIGhlaWdodD0iMTE2IiByeD0iMjIiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFhM2ZhZSIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDwhLS0gbMaw4bubaSBuZ8OgeTogaGFpIGPhu5l0IGN14buRaSBsw6AgbmfDoHkgbmdo4buJIC0tPgogIDxnIGZpbGw9IiNjOWQ2ZmIiPgogICAgPHJlY3QgeD0iMjkwIiB5PSI0NDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+PHJlY3QgeD0iMzg2IiB5PSI0NDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+CiAgICA8cmVjdCB4PSI0ODIiIHk9IjQ0OCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTgiLz4KICAgIDxyZWN0IHg9IjI5MCIgeT0iNTQ0IiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHJ4PSIxOCIvPjxyZWN0IHg9IjQ4MiIgeT0iNTQ0IiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHJ4PSIxOCIvPgogICAgPHJlY3QgeD0iMjkwIiB5PSI2NDAiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+PHJlY3QgeD0iMzg2IiB5PSI2NDAiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+CiAgPC9nPgogIDxnIGZpbGw9IiNmZmQ1OTEiPgogICAgPHJlY3QgeD0iNTc4IiB5PSI0NDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+PHJlY3QgeD0iNjc0IiB5PSI0NDgiIHdpZHRoPSI3MiIgaGVpZ2h0PSI3MiIgcng9IjE4Ii8+CiAgICA8cmVjdCB4PSI1NzgiIHk9IjU0NCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTgiLz4KICA8L2c+CiAgPCEtLSBjYSB0cuG7sWMgxJHGsOG7o2MgY2jhu41uIC0tPgogIDxyZWN0IHg9IjM4NiIgeT0iNTQ0IiB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHJ4PSIxOCIgZmlsbD0iIzI0NTZkNiIvPgogIDxwYXRoIGQ9Ik00MDQgNTgxbDE0IDE0IDI0LTI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDwhLS0gaHV5IGhp4buHdSB4b2F5IHbDsm5nIC0tPgogIDxjaXJjbGUgY3g9IjcxMiIgY3k9IjcxMiIgcj0iMTE4IiBmaWxsPSIjMWEzZmFlIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNjU0IDcwMGE2MCA2MCAwIDAgMSAxMDQtMjgiLz48cGF0aCBkPSJNNzYyIDY0MHYzNmgtMzYiLz4KICAgIDxwYXRoIGQ9Ik03NzAgNzI0YTYwIDYwIDAgMCAxLTEwNCAyOCIvPjxwYXRoIGQ9Ik02NjIgNzg0di0zNmgzNiIvPgogIDwvZz4KPC9zdmc+Cg==">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --hue: 262;
+  --gray-0: oklch(99.2% 0.002 var(--hue));
+  --gray-50: oklch(97.4% 0.004 var(--hue));
+  --gray-100: oklch(95% 0.006 var(--hue));
+  --gray-200: oklch(91% 0.008 var(--hue));
+  --gray-300: oklch(85% 0.01 var(--hue));
+  --gray-500: oklch(56% 0.014 var(--hue));
+  --gray-600: oklch(45% 0.014 var(--hue));
+  --gray-700: oklch(36% 0.012 var(--hue));
+  --gray-900: oklch(21% 0.02 var(--hue));
+
+  --bg: var(--gray-50);
+  --surface: var(--gray-0);
+  --surface-sunken: var(--gray-100);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-300);
+  --text: var(--gray-900);
+  --text-muted: var(--gray-600);
+  --accent: oklch(50% 0.17 var(--hue));
+  --accent-hover: oklch(43% 0.17 var(--hue));
+  --accent-soft: oklch(94.5% 0.03 var(--hue));
+  --on-accent: oklch(99% 0 0);
+  --focus-ring: oklch(58% 0.19 var(--hue));
+  --rest: oklch(95.5% 0.045 78);
+  --rest-line: oklch(86% 0.09 78);
+  --success: oklch(47% 0.12 150);
+  --success-soft: oklch(95% 0.04 150);
+  --danger: oklch(50% 0.17 25);
+  --danger-soft: oklch(96% 0.025 25);
+  --warn-soft: oklch(96.5% 0.04 88);
+  --warn-line: oklch(84% 0.09 88);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-read: 1.6;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --control-h: 36px;
+  --toc-row: 28px;
+  --sidebar-w: 232px;
+  --main-max: 880px;
+  --shell-max: 1208px;
+  --measure: 68ch;
+  --wide-table: 720px;
+  --mid-table: 540px;
+  --meter-h: 8px;
+  --meter-min: 120px;
+  --field-max: 420px;
+  --term-w: 200px;
+  --lbl-w: 132px;
+  --lbl-w-s: 108px;
+
+  --dur: 160ms;
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (max-width: 767px), (pointer: coarse) {
+  :root { --control-h: 44px; --toc-row: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  html { scroll-behavior: auto; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-read) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+code, pre, kbd { font-family: var(--font-mono); font-size: var(--text-sm); }
+code { background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 0 var(--space-1); overflow-wrap: anywhere; }
+pre { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow-x: auto; line-height: var(--leading-normal); }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+.skip { position: absolute; left: var(--space-4); top: var(--space-4); display: flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-4); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* Khung trang: mục lục bên trái, nội dung bên phải */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, var(--main-max));
+  gap: var(--space-8);
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6) var(--space-9);
+}
+.toc { position: sticky; top: var(--space-6); align-self: start; max-height: calc(100dvh - var(--space-8)); overflow-y: auto; font-size: var(--text-sm); line-height: var(--leading-tight); }
+.toc-title { margin: 0 0 var(--space-2); padding: 0 var(--space-3); font-weight: var(--weight-semibold); color: var(--text-muted); }
+.toc-toggle { display: none; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0; }
+.toc a { display: flex; align-items: center; gap: var(--space-2); min-height: var(--toc-row); padding: var(--space-1) var(--space-3); border-radius: var(--radius-md); color: var(--text-muted); text-decoration: none; transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
+.toc a:hover { background: var(--surface-sunken); color: var(--text); }
+.toc a[aria-current="true"] { background: var(--accent-soft); color: var(--text); font-weight: var(--weight-semibold); }
+.toc .no { flex: none; min-width: var(--space-6); font-variant-numeric: tabular-nums; }
+.toc ol ol a { padding-left: var(--space-5); }
+
+/* Đầu trang */
+.hero { padding-bottom: var(--space-7); border-bottom: 1px solid var(--border); }
+.eyebrow { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); font-size: var(--text-sm); color: var(--text-muted); }
+.eyebrow svg { width: var(--space-7); height: var(--space-7); flex: none; }
+.eyebrow b { color: var(--text); font-weight: var(--weight-semibold); }
+h1 { margin: 0 0 var(--space-4); font-size: var(--text-2xl); line-height: var(--leading-tight); font-weight: var(--weight-semibold); letter-spacing: -0.01em; text-wrap: balance; }
+.lead { margin: 0 0 var(--space-5); max-width: var(--measure); font-size: var(--text-lg); line-height: var(--leading-normal); color: var(--text-muted); text-wrap: pretty; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.tag { display: inline-flex; align-items: center; min-height: var(--control-h); padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font-size: var(--text-base); text-decoration: none; transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out); }
+.tag:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+/* Các mục */
+main > section { margin-top: var(--space-9); }
+h2 { display: flex; gap: var(--space-3); align-items: baseline; margin: 0 0 var(--space-4); font-size: var(--text-xl); line-height: var(--leading-tight); font-weight: var(--weight-semibold); text-wrap: balance; }
+h3 { display: flex; gap: var(--space-3); align-items: baseline; margin: var(--space-8) 0 var(--space-3); font-size: var(--text-lg); line-height: var(--leading-tight); font-weight: var(--weight-semibold); text-wrap: balance; }
+h2 .no, h3 .no { flex: none; color: var(--text-muted); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
+p, ul, ol, dl { max-width: var(--measure); }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+ul, ol { margin: 0 0 var(--space-4); padding-left: var(--space-6); }
+li { margin-bottom: var(--space-2); }
+li > p { margin-bottom: var(--space-2); }
+.muted { color: var(--text-muted); }
+
+/* Tám điều cần nhớ, các bước */
+.keys, .steps { list-style: none; padding: 0; counter-reset: item; }
+.keys li, .steps li { position: relative; margin: 0; padding: var(--space-3) 0 var(--space-3) var(--space-8); border-top: 1px solid var(--border); counter-increment: item; }
+.keys li:last-child, .steps li:last-child { border-bottom: 1px solid var(--border); }
+.keys li::before, .steps li::before { content: counter(item); position: absolute; left: 0; top: var(--space-3); width: var(--space-7); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.keys b, .steps b { font-weight: var(--weight-semibold); }
+.steps li > p:last-child { margin-bottom: 0; }
+
+/* Bảng */
+.table-wrap { margin: var(--space-4) 0 var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow-x: auto; container-type: inline-size; }
+.cap { display: block; position: sticky; left: var(--space-3); max-width: calc(100cqw - 2 * var(--space-3)); }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-base); line-height: var(--leading-normal); }
+caption { caption-side: top; padding: var(--space-3) var(--space-3) var(--space-2); text-align: left; font-weight: var(--weight-semibold); color: var(--text); }
+caption small { display: block; font-size: var(--text-sm); font-weight: var(--weight-regular); color: var(--text-muted); }
+th, td { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+thead th { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-muted); vertical-align: bottom; }
+tbody th { font-weight: var(--weight-medium); }
+td.num, th.num { text-align: right; }
+.tier { white-space: nowrap; color: var(--text-muted); }
+.group-row th { background: var(--surface-sunken); font-weight: var(--weight-semibold); color: var(--text); }
+.group-row small { font-weight: var(--weight-regular); color: var(--text-muted); font-size: var(--text-sm); }
+td small, th small { display: block; font-size: var(--text-sm); color: var(--text-muted); }
+#tests .c-name { width: 34%; }
+#tests .c-result { width: 20%; }
+#tests small code { background: none; padding: 0; overflow-wrap: normal; }
+
+/* Bảng tuần: bảy cột ngày, ngày nghỉ tô cam nhạt như trong phần mềm */
+.wk { table-layout: fixed; min-width: var(--wide-table); }
+.wk th, .wk td { padding: var(--space-2); border-left: 1px solid var(--border); }
+.wk.narrow { min-width: 0; }
+.wk .lbl-s { width: 15%; }
+.wk .wide { width: 17%; }
+.wk th:first-child, .wk td:first-child { border-left: 0; }
+.wk thead th { color: var(--text); vertical-align: top; }
+.wk thead th .dt { display: block; font-weight: var(--weight-regular); color: var(--text-muted); }
+.wk .lbl { width: 22%; }
+.wk .rest { background: var(--rest); }
+.wk .off { color: var(--text-muted); }
+.wk .is-on { background: var(--accent-soft); outline: 2px solid var(--accent); outline-offset: -2px; font-weight: var(--weight-semibold); color: var(--text); }
+.wk .off span.is-on { margin-right: var(--space-1); padding: 0 var(--space-1); border-radius: var(--radius-sm); outline-offset: 0; }
+.wk .gone { color: var(--text-muted); text-decoration: line-through; }
+.wk .chg { font-weight: var(--weight-semibold); background: var(--accent-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-4); padding: 0; list-style: none; font-size: var(--text-sm); color: var(--text-muted); }
+.legend li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.swatch { width: var(--space-4); height: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); }
+.swatch.rest { background: var(--rest); border-color: var(--rest-line); }
+.swatch.on { background: var(--accent-soft); border: 2px solid var(--accent); }
+.swatch.chg { background: var(--accent-soft); }
+.scroll-hint { display: none; margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
+
+/* Nút chọn */
+.chips { display: none; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.js .chips { display: flex; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-width: var(--space-8); min-height: var(--control-h); padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-base); cursor: pointer; transition: background-color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
+.chip:hover { background: var(--accent-soft); border-color: var(--accent); }
+.chip:active { background: var(--border); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: var(--weight-semibold); }
+.chip[aria-pressed="true"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.path { margin: 0 0 var(--space-3); font-size: var(--text-base); }
+
+.filter { display: none; margin: var(--space-4) 0 var(--space-3); }
+.js .filter { display: block; }
+.filter label { display: block; margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-muted); }
+.filter input { width: 100%; max-width: var(--field-max); height: var(--control-h); margin-bottom: var(--space-3); padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-base); }
+.filter input::placeholder { color: var(--text-muted); }
+.count { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
+.empty { margin: 0; padding: var(--space-6) var(--space-4); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-muted); text-align: center; max-width: none; }
+
+/* Sơ đồ */
+figure { margin: var(--space-5) 0; }
+figcaption { margin-top: var(--space-2); max-width: var(--measure); font-size: var(--text-sm); color: var(--text-muted); }
+.flow { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); overflow-x: auto; }
+.flow svg.ak-diagram-svg {
+  display: block; width: 100%; min-width: var(--wide-table); height: auto;
+  --ak-bg: var(--surface);
+  --ak-surface: var(--bg);
+  --ak-surface-border: var(--border);
+  --ak-text-primary: var(--text);
+  --ak-text-secondary: var(--text-muted);
+  --ak-text-muted: var(--text-muted);
+  --ak-node-bg: var(--surface);
+  --ak-node-border: var(--border-strong);
+  --ak-edge-stroke: var(--gray-500);
+  --ak-accent: var(--accent);
+  --ak-role-start-stroke: var(--accent);
+  --ak-role-start-fill: var(--accent-soft);
+  --ak-role-process-stroke: var(--gray-500);
+  --ak-role-process-fill: var(--surface);
+  --ak-role-service-stroke: var(--accent);
+  --ak-role-service-fill: var(--accent-soft);
+  --ak-role-decision-stroke: var(--gray-700);
+  --ak-role-decision-fill: var(--surface);
+  --ak-role-success-stroke: var(--success);
+  --ak-role-success-fill: var(--success-soft);
+  --ak-role-failure-stroke: var(--danger);
+  --ak-role-failure-fill: var(--danger-soft);
+}
+.flow .ak-canvas-grid { display: none; }
+.flow .ak-node-sub { text-transform: none; letter-spacing: 0; font-size: 11px; font-weight: 500; }
+
+/* Ghi chú và cảnh báo */
+.note { max-width: var(--measure); margin: var(--space-4) 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+.note > :last-child { margin-bottom: 0; }
+.note.warn { background: var(--warn-soft); border-color: var(--warn-line); }
+.formula { max-width: var(--measure); margin: var(--space-4) 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); list-style: none; }
+.formula li { display: grid; grid-template-columns: var(--space-6) 1fr; gap: var(--space-2); margin: 0; padding: var(--space-1) 0; }
+.formula .op { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.formula .head { grid-template-columns: 1fr; font-weight: var(--weight-semibold); }
+blockquote { max-width: var(--measure); margin: var(--space-4) 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font-size: var(--text-base); line-height: var(--leading-normal); }
+blockquote p { margin-bottom: var(--space-2); font-weight: var(--weight-semibold); }
+blockquote ul { margin-bottom: 0; }
+.strip { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.strip li { min-width: var(--space-8); margin: 0; padding: var(--space-1) var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); font-size: var(--text-base); font-variant-numeric: tabular-nums; text-align: right; }
+.strip li.mark { border-color: var(--accent); background: var(--accent-soft); font-weight: var(--weight-semibold); }
+
+/* Thanh đo: phần tô là mức đạt được, nền nhạt là mức tối đa */
+.meter { display: block; height: var(--meter-h); min-width: var(--meter-min); margin-top: var(--space-2); background: var(--accent-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.meter i { display: block; width: var(--v); height: 100%; background: var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.meters .bar { width: 36%; }
+
+dl.terms { display: grid; grid-template-columns: minmax(0, var(--term-w)) minmax(0, 1fr); gap: 0; max-width: none; margin: var(--space-4) 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); font-size: var(--text-base); line-height: var(--leading-normal); }
+dl.terms dt, dl.terms dd { margin: 0; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); }
+dl.terms dt { font-weight: var(--weight-semibold); }
+dl.terms dt:first-of-type, dl.terms dt:first-of-type + dd { border-top: 0; }
+
+footer { margin-top: var(--space-9); padding-top: var(--space-5); border-top: 1px solid var(--border); font-size: var(--text-sm); color: var(--text-muted); }
+footer p { margin-bottom: var(--space-2); }
+
+/* Màn hình hẹp */
+@media (max-width: 1023px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: var(--space-5) var(--space-4) var(--space-8); }
+  .toc { position: static; max-height: none; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+  .js .toc-title { display: none; }
+  .js .toc-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: var(--control-h); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md); background: none; color: var(--text); font: inherit; font-size: var(--text-base); font-weight: var(--weight-semibold); cursor: pointer; }
+  .js .toc-toggle::after { content: "Mở"; font-weight: var(--weight-regular); color: var(--text-muted); }
+  .js .toc-toggle[aria-expanded="true"]::after { content: "Đóng"; }
+  .js .toc-toggle:hover { background: var(--surface-sunken); }
+  main > section { margin-top: var(--space-8); }
+  .wk:not(.narrow) th:first-child, .metrics tr:not(.group-row) > th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--border); }
+  .metrics { min-width: var(--mid-table); }
+}
+@media (max-width: 753px) {
+  .scroll-hint { display: block; }
+}
+@media (min-width: 574px) {
+  .scroll-hint.sm { display: none; }
+}
+@media (max-width: 640px) {
+  h1 { font-size: var(--text-xl); }
+  .lead { font-size: var(--text-md); }
+  dl.terms { grid-template-columns: minmax(0, 1fr); }
+  .wk .lbl { width: var(--lbl-w); }
+  .wk .lbl-s { width: var(--lbl-w-s); }
+  dl.terms dd { border-top: 0; padding-top: 0; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stack, .stack caption, .stack tbody, .stack tr, .stack th, .stack td { display: block; width: auto; }
+  .stack tr { padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+  .stack th, .stack td { border: 0; padding: var(--space-1) var(--space-3); text-align: left; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); }
+  .stack .group-row { padding: 0; }
+  .stack .group-row th { padding: var(--space-2) var(--space-3); }
+  .stack tr[hidden], .stack tbody[hidden] { display: none; }
+  .meters .bar { width: auto; }
+}
+
+/* In ra giấy A4 */
+@page { size: A4; margin: 14mm 14mm 16mm; }
+@media print {
+  :root { --bg: var(--gray-0); }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .shell { display: block; max-width: none; padding: 0; }
+  .toc, .skip, .chips, .filter, .scroll-hint, .count { display: none; }
+  .js .chips, .js .filter { display: none; }
+  a { color: inherit; text-decoration: none; }
+  main > section { margin-top: var(--space-7); }
+  h2, h3, caption { break-after: avoid; }
+  .wk, .meters, dl.terms dt { break-inside: avoid; }
+  .scroll-hint.sm { display: none; }
+  figure, .note, .formula, blockquote, tr, .keys li, .steps li { break-inside: avoid; }
+  .table-wrap, .flow { overflow: visible; }
+  .wk, .flow svg.ak-diagram-svg { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua mục lục, tới nội dung</a>
+<div class="shell">
+
+<nav class="toc" aria-labelledby="toc-title">
+  <p class="toc-title" id="toc-title">Mục lục</p>
+  <button class="toc-toggle" type="button" aria-expanded="true" aria-controls="toc-list">Mục lục</button>
+  <ol id="toc-list">
+    <li><a href="#tom-tat"><span class="no">1</span>Tám điều cần nhớ</a></li>
+    <li><a href="#so-do"><span class="no">2</span>Một lần xếp lịch</a></li>
+    <li><a href="#luat"><span class="no">3</span>Các luật</a>
+      <ol>
+        <li><a href="#luat-ai-truc"><span class="no">3.1</span>Ai trực mỗi ngày</a></li>
+        <li><a href="#luat-diem"><span class="no">3.2</span>Điểm của một ca</a></li>
+        <li><a href="#luat-truc-chinh"><span class="no">3.3</span>Trực chính tịnh tiến</a></li>
+        <li><a href="#luat-vang"><span class="no">3.4</span>Khi người giữ lượt vắng</a></li>
+        <li><a href="#luat-truc-phu"><span class="no">3.5</span>Bắt buộc và ưu tiên</a></li>
+        <li><a href="#luat-nghi-tron"><span class="no">3.6</span>Nghỉ trọn cuối tuần</a></li>
+        <li><a href="#luat-can-diem"><span class="no">3.7</span>Cân điểm cộng dồn</a></li>
+        <li><a href="#luat-le"><span class="no">3.8</span>Lễ ngắn và lễ dài</a></li>
+        <li><a href="#luat-nang-luc"><span class="no">3.9</span>Năng lực cán bộ</a></li>
+        <li><a href="#luat-tang-cuong"><span class="no">3.10</span>Tăng cường, công tác</a></li>
+        <li><a href="#luat-doi-ca"><span class="no">3.11</span>Đổi ca và xếp lại</a></li>
+      </ol>
+    </li>
+    <li><a href="#thuat-toan"><span class="no">4</span>Thuật toán</a></li>
+    <li><a href="#vi-du"><span class="no">5</span>Lần theo một tuần mẫu</a></li>
+    <li><a href="#kiem-thu"><span class="no">6</span>Các bài kiểm thử</a></li>
+    <li><a href="#do-luong"><span class="no">7</span>Số đo chất lượng</a></li>
+    <li><a href="#gioi-han"><span class="no">8</span>Cảnh báo và giới hạn</a></li>
+    <li><a href="#thuat-ngu"><span class="no">9</span>Thuật ngữ</a></li>
+    <li><a href="#phu-luc"><span class="no">10</span>Phụ lục kỹ thuật</a></li>
+  </ol>
+</nav>
+
+<main id="noi-dung">
+
+<header class="hero">
+  <p class="eyebrow"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><defs><linearGradient id="xl-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6ff0"/><stop offset="1" stop-color="#1a3fae"/></linearGradient><linearGradient id="xl-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb43a"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="186" fill="url(#xl-bg)"/><rect x="238" y="262" width="548" height="520" rx="64" fill="#0f2a7a" opacity=".28" transform="translate(0 16)"/><rect x="238" y="262" width="548" height="520" rx="64" fill="#fff"/><path d="M238 326a64 64 0 0 1 64-64h420a64 64 0 0 1 64 64v74H238z" fill="url(#xl-band)"/><rect x="356" y="212" width="44" height="116" rx="22" fill="#fff" stroke="#1a3fae" stroke-width="12"/><rect x="624" y="212" width="44" height="116" rx="22" fill="#fff" stroke="#1a3fae" stroke-width="12"/><g fill="#c9d6fb"><rect x="290" y="448" width="72" height="72" rx="18"/><rect x="386" y="448" width="72" height="72" rx="18"/><rect x="482" y="448" width="72" height="72" rx="18"/><rect x="290" y="544" width="72" height="72" rx="18"/><rect x="482" y="544" width="72" height="72" rx="18"/><rect x="290" y="640" width="72" height="72" rx="18"/><rect x="386" y="640" width="72" height="72" rx="18"/></g><g fill="#ffd591"><rect x="578" y="448" width="72" height="72" rx="18"/><rect x="674" y="448" width="72" height="72" rx="18"/><rect x="578" y="544" width="72" height="72" rx="18"/></g><rect x="386" y="544" width="72" height="72" rx="18" fill="#2456d6"/><path d="M404 581l14 14 24-28" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="712" cy="712" r="118" fill="#1a3fae" stroke="#fff" stroke-width="18"/><g fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M654 700a60 60 0 0 1 104-28"/><path d="M762 640v36h-36"/><path d="M770 724a60 60 0 0 1-104 28"/><path d="M662 784v-36h36"/></g></svg><span><b>XepLichTruc</b> · bản 0.1.0 · tài liệu giải thích</span></p>
+  <h1>Phần mềm xếp lịch trực như thế nào</h1>
+  <p class="lead">Trang này trình bày các luật xếp lịch, cách thuật toán chọn người cho từng ca và những bài kiểm thử đang canh giữ các luật đó. Các bảng lịch dùng làm ví dụ lấy từ bộ dữ liệu mẫu đi kèm kho mã, giai đoạn 21.12.2026 đến 31.01.2027; tên người và lịch trong đó là giả định.</p>
+  <ul class="tags" aria-label="Đi nhanh tới">
+    <li><a class="tag" href="#luat">Luật xếp lịch</a></li>
+    <li><a class="tag" href="#thuat-toan">Thuật toán</a></li>
+    <li><a class="tag" href="#kiem-thu">33 bài kiểm thử</a></li>
+    <li><a class="tag" href="#do-luong">Số đo chất lượng</a></li>
+  </ul>
+</header>
+
+<section id="tom-tat" aria-labelledby="h-tom-tat">
+  <h2 id="h-tom-tat"><span class="no">1</span>Tám điều cần nhớ</h2>
+  <p>Nếu chỉ đọc một mục thì đọc mục này. Mỗi điều được giải thích kỹ ở <a href="#luat">mục 3</a>, kèm ví dụ.</p>
+  <ol class="keys">
+    <li><b>Mỗi ngày ba người trực.</b> Một người trực chính (hàng "Lịch phòng") và hai người trực phụ. Chỉ huy có thể đặt giai đoạn chỉ một người trực phụ, hoặc trực tăng cường thêm người.</li>
+    <li><b>Ca nào cũng tính điểm.</b> Ngày thường 1 điểm, Thứ 7 và Chủ nhật 1,5 điểm, ngày lễ 2 điểm. Ca chính và ca phụ tính như nhau.</li>
+    <li><b>Trực chính đi tịnh tiến.</b> Mỗi tuần mỗi người lùi một ngày, từ Thứ 2 đến Chủ nhật. Trực xong Chủ nhật thì nghỉ trực chính cho đến khi vòng quay lại.</li>
+    <li><b>Trực phụ do thuật toán xếp cho cả đợt.</b> Mục tiêu là điểm cộng dồn của mọi người sát nhau nhất. Không ép đều trong từng tuần.</li>
+    <li><b>Giữ sức cho người trực.</b> Tránh tối đa việc một người trực hai ngày liền hoặc gánh 2 ca ngày nghỉ trong một tuần. Với quân số bình thường, bốn tình huống đo ở mục 7 đều ra 0 lần, nhưng có những cách xếp loại năng lực cho ra 1 lần trực hai ngày liền trong 14 tuần (mục 8.2). Tuần tăng cường 50% thì không thể tránh hết.</li>
+    <li><b>Nghỉ trọn cuối tuần.</b> Mỗi tuần thuật toán cố cho nhiều người nhất được nghỉ trọn Thứ 6, Thứ 7, Chủ nhật, và chia đều lượt nghỉ đó.</li>
+    <li><b>Ngày nào cũng có người tự chủ tốt.</b> Trong tổ trực mỗi ngày bắt buộc có ít nhất một người được xếp loại "Tự chủ tốt".</li>
+    <li><b>Đi học, công tác được ghi công.</b> Khi về không phải trực bù. Nghỉ phép thì không ghi công, khi về được xếp bù dần.</li>
+  </ol>
+</section>
+
+<section id="so-do" aria-labelledby="h-so-do">
+  <h2 id="h-so-do"><span class="no">2</span>Một lần xếp lịch đi qua những bước nào</h2>
+  <p>Khi bấm "Xếp đợt tiếp", phần mềm làm hai việc theo thứ tự: xác định trực chính trước, rồi tìm người trực phụ sao cho hợp với trực chính đã có. Lịch chỉ được ghi khi qua bước kiểm tra cuối cùng.</p>
+  <figure>
+    <p class="scroll-hint">Vuốt ngang để xem hết sơ đồ.</p>
+    <div class="flow" role="region" aria-label="Sơ đồ các bước xếp lịch, cuộn ngang được" tabindex="0">
+<svg class="ak-diagram-svg" viewBox="0 80 1064.5 554" role="img" aria-label="Một lần xếp lịch đi qua những bước nào" data-diagram-type="workflow" data-preset="classic" data-theme="light" data-animation="none" data-motion="still"><title>Một lần xếp lịch đi qua những bước nào</title><desc>Phần mềm tính số dư cộng dồn và xác định trực chính theo vòng tịnh tiến, rồi tìm tổ trực phụ bằng tôi luyện mô phỏng và leo đồi, làm bốn lượt và lấy lượt tốt nhất. Lịch chỉ được ghi khi ngày nào cũng có ít nhất một người tự chủ tốt; nếu không thì báo lỗi và không ghi.</desc><defs><style>svg{--ak-bg:#ffffff;--ak-surface:#f8fafc;--ak-surface-border:#e2e8f0;--ak-text-primary:#0f172a;--ak-text-secondary:#475569;--ak-text-muted:#94a3b8;--ak-accent:#2563eb;--ak-accent-light:#dbeafe;--ak-node-bg:#ffffff;--ak-node-border:#cbd5e1;--ak-edge-stroke:#64748b;--ak-edge-active:#2563eb;--ak-badge-bg:#f1f5f9;--ak-font-sans:system-ui, -apple-system, sans-serif;--ak-font-mono:ui-monospace, monospace;font-family:var(--ak-font-sans);}
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak:diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style><marker id="ak-arrowhead-279a74ae" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-279a74ae" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-279a74ae" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="1064.5" height="714"/><rect class="ak-canvas-grid" x="0" y="0" width="1064.5" height="714" fill="url(#ak-grid-279a74ae)"/><g class="ak-header"></g><g class="ak-lane" data-lane-id="prep" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="92" width="1006.5" height="110" rx="12"/><text class="ak-frame-label" x="32" y="113">Chuẩn bị</text><text class="ak-frame-role" x="104.8" y="113"></text></g><g class="ak-lane" data-lane-id="main" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="212" width="1006.5" height="110" rx="12"/><text class="ak-frame-label" x="32" y="233">Trực chính</text><text class="ak-frame-role" x="121.2" y="233"></text></g><g class="ak-lane" data-lane-id="sub" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="332" width="1006.5" height="110" rx="12"/><text class="ak-frame-label" x="32" y="353">Trực phụ</text><text class="ak-frame-role" x="104.8" y="353"></text></g><g class="ak-lane" data-lane-id="gate" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="452" width="1006.5" height="170" rx="12"/><text class="ak-frame-label" x="32" y="473">Kiểm tra và lưu</text><text class="ak-frame-role" x="151" y="473"></text></g><g class="ak-edge" data-from="balance" data-to="search" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="225.8,153 265.8,153 265.8,386 317.8,386" style="--step:1"><path class="ak-edge-path" d="M225.8 153 L255.8 153 Q265.8 153 265.8 163 L265.8 376 Q265.8 386 275.8 386 L317.8 386" pathLength="100" marker-end="url(#ak-arrowhead-279a74ae)"/></g><g class="ak-edge" data-from="turn" data-to="search" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="225.8,273 277.8,273 277.8,400 317.8,400" style="--step:1"><path class="ak-edge-path" d="M225.8 273 L267.8 273 Q277.8 273 277.8 283 L277.8 390 Q277.8 400 287.8 400 L317.8 400" pathLength="100" marker-end="url(#ak-arrowhead-279a74ae)"/></g><g class="ak-edge" data-from="search" data-to="mix" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="471.6,393 517.6,393 517.6,543 563.6,543" style="--step:2"><path class="ak-edge-path" d="M471.6 393 L507.6 393 Q517.6 393 517.6 403 L517.6 533 Q517.6 543 527.6 543 L563.6 543" pathLength="100" marker-end="url(#ak-arrowhead-279a74ae)"/></g><g class="ak-edge" data-from="mix" data-to="save" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="742,536 782,536 782,507 834,507" style="--step:3"><path class="ak-edge-path" d="M742 536 L772 536 Q782 536 782 526 L782 517 Q782 507 792 507 L834 507" pathLength="100" marker-end="url(#ak-arrowhead-279a74ae)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="795.3" y="486" width="25.3" height="18" rx="9"/><text x="808" y="498.5" text-anchor="middle">có</text></g></g><g class="ak-edge" data-from="mix" data-to="fail" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="742,550 794,550 794,579 834,579" style="--step:3"><path class="ak-edge-path" d="M742 550 L784 550 Q794 550 794 560 L794 569 Q794 579 804 579 L834 579" pathLength="100" marker-end="url(#ak-arrowhead-279a74ae)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="746.8" y="529" width="42.4" height="18" rx="9"/><text x="768" y="541.5" text-anchor="middle">không</text></g></g><g class="ak-node" data-node-id="balance" data-label="Tính số dư cộng dồn" data-role="action" data-desc="Điểm từng người tính đến trước đợt" data-family="process" data-shape="card" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="126" width="185.8" height="54" rx="10"/><rect class="ak-node-card" x="40" y="126" width="185.8" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 145)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="80" y="151">Tính số dư cộng dồn</text><text class="ak-node-sub" x="80" y="166">Điểm từng người</text></g><g class="ak-node" data-node-id="turn" data-label="Xếp trực chính" data-role="action" data-desc="Mỗi tuần lùi một ngày, xử lý người vắng" data-family="process" data-shape="card" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="246" width="185.8" height="54" rx="10"/><rect class="ak-node-card" x="40" y="246" width="185.8" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="256" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 265)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="80" y="271">Xếp trực chính</text><text class="ak-node-sub" x="80" y="286">Lùi 1 ngày mỗi tuần</text></g><g class="ak-node" data-node-id="search" data-label="Tìm tổ trực phụ" data-role="subprocess" data-desc="Tôi luyện rồi leo đồi, 4 lượt, lấy lượt tốt nhất" data-family="service" data-shape="card" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="317.8" y="366" width="153.8" height="54" rx="10"/><rect class="ak-node-card" x="317.8" y="366" width="153.8" height="54" rx="10"/><rect class="ak-node-accent" x="318.8" y="376" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(331.8 385)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="357.8" y="391">Tìm tổ trực phụ</text><text class="ak-node-sub" x="357.8" y="406">4 lượt tìm kiếm</text></g><g class="ak-node" data-node-id="mix" data-label="Đủ người tự chủ tốt?" data-role="decision" data-desc="Xét từng ngày của đợt" data-family="decision" data-shape="notch" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="563.6" y="516" width="178.4" height="54" rx="4"/><rect class="ak-node-card" x="563.6" y="516" width="178.4" height="54" rx="4"/><g class="ak-sigil" transform="translate(577.6 535)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="603.6" y="541">Đủ người tự chủ tốt?</text><text class="ak-node-sub" x="603.6" y="556">Xét từng ngày</text></g><g class="ak-node" data-node-id="save" data-label="Ghi lịch" data-role="terminal-success" data-desc="Giữ bản trước ở data.bak.json" data-family="success" data-shape="pill" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="834" y="486" width="168.4" height="42" rx="21"/><rect class="ak-node-card" x="834" y="486" width="168.4" height="42" rx="21"/><g class="ak-sigil" transform="translate(848 499)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="874" y="511.5">Ghi lịch</text></g><g class="ak-node" data-node-id="fail" data-label="Báo lỗi, không ghi" data-role="terminal-failure" data-desc="" data-family="failure" data-shape="pill" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="834" y="558" width="168.4" height="42" rx="21"/><rect class="ak-node-card" x="834" y="558" width="168.4" height="42" rx="21"/><g class="ak-sigil" transform="translate(848 571)"><path d="M4 4l8 8M12 4l-8 8"/></g><text class="ak-node-label" x="874" y="583.5">Báo lỗi, không ghi</text></g></svg>
+    </div>
+    <figcaption>Sơ đồ một lần xếp lịch, đọc từ trái sang phải. Ô tô xanh là phần tìm kiếm của thuật toán; ô hình thoi quyết định ghi hay không ghi.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><p><b>Xác định đợt.</b> Một đợt gồm các tuần trọn vẹn có ngày Thứ 2 nằm trong tháng. Đợt tháng 01/2027 là 04.01 – 31.01. Đợt tháng 12/2026 là 07.12.2026 – 03.01.2027, nên ca ngày 01.01.2027 thuộc đợt tháng 12.</p></li>
+    <li><p><b>Tính số dư cộng dồn.</b> Phần mềm cộng điểm của từng người tính đến trước đợt, gồm cả phần kế thừa từ lịch cũ và phần ghi công khi đi học, công tác (<a href="#luat-can-diem">mục 3.7</a>).</p></li>
+    <li><p><b>Xếp trực chính.</b> Lượt của tuần sau là lượt của tuần trước lùi một ngày. Nếu người giữ lượt vắng thì hoặc họ rời vòng, hoặc có người trực thay hôm đó (<a href="#luat-vang">mục 3.4</a>).</p></li>
+    <li><p><b>Dựng bài toán trực phụ.</b> Với từng ngày của đợt: cần mấy người, ai được phép trực (đang có mặt, không trùng ngày mình trực chính), và những ca nằm sát hai đầu đợt để tính khoảng cách giữa các ca.</p></li>
+    <li><p><b>Tìm tổ trực phụ.</b> Thuật toán thử khoảng 240.000 lần đổi chỗ cho mỗi tuần, chia làm 4 lượt, rồi giữ phương án tốt nhất (<a href="#thuat-toan">mục 4</a>).</p></li>
+    <li><p><b>Kiểm tra và ghi.</b> Nếu ngày nào cũng có ít nhất một người tự chủ tốt thì lịch được ghi, bản dữ liệu ngay trước đó được giữ lại trong <code>data.bak.json</code>. Nếu không đạt, hoặc có ngày không đủ người để xếp, phần mềm báo lỗi và không ghi gì.</p></li>
+  </ol>
+</section>
+
+<section id="luat" aria-labelledby="h-luat">
+  <h2 id="h-luat"><span class="no">3</span>Các luật</h2>
+  <p>Mỗi luật dưới đây có ba phần: luật nói gì, vì sao, và một ví dụ lấy từ lịch mẫu. Các bảng tuần dùng cùng một cách trình bày với phần mềm: bảy cột ngày, ngày nghỉ tô cam nhạt.</p>
+
+  <h3 id="luat-ai-truc"><span class="no">3.1</span>Ai trực mỗi ngày</h3>
+  <ul>
+    <li><b>Trực chính</b>: một người mỗi ngày, ghi ở hàng "Lịch phòng".</li>
+    <li><b>Trực phụ</b>: mặc định hai người mỗi ngày. Trong Cài đặt có thể khai giai đoạn chỉ một người trực phụ; ngày kết thúc để trống nghĩa là áp dụng cho đến khi có giai đoạn khác.</li>
+    <li><b>Tăng cường</b>: khi chỉ huy yêu cầu, thêm người theo tỷ lệ quân số có mặt hoặc theo số người mỗi ngày (mục 3.10).</li>
+  </ul>
+  <p>Trong một ngày, những người trong tổ trực phải là những người khác nhau. Không ai vừa trực chính vừa trực phụ cùng ngày.</p>
+
+  <h3 id="luat-diem"><span class="no">3.2</span>Điểm của một ca</h3>
+  <p>Điểm là thước đo gánh nặng, dùng để chia đều chứ không dùng để thi đua. Ca chính và ca phụ trong cùng một ngày có điểm bằng nhau. Ngày lễ rơi vào cuối tuần vẫn tính 2 điểm.</p>
+  <p class="scroll-hint">Vuốt ngang để xem đủ bảy ngày.</p>
+  <div class="table-wrap" role="region" aria-label="Bảng điểm từng ngày của tuần 28.12, cuộn ngang được" tabindex="0">
+    <table class="wk">
+      <caption><span class="cap">Điểm của một ca trong tuần 28.12.2026 – 03.01.2027 <small>Thứ 6 01.01 là Tết Dương lịch nên tính 2 điểm.</small></span></caption>
+      <thead><tr><th scope="col" class="lbl"><span class="d">Ngày</span></th><th scope="col"><span class="d">Thứ 2</span><span class="dt">28.12</span></th><th scope="col"><span class="d">Thứ 3</span><span class="dt">29.12</span></th><th scope="col"><span class="d">Thứ 4</span><span class="dt">30.12</span></th><th scope="col"><span class="d">Thứ 5</span><span class="dt">31.12</span></th><th scope="col" class="rest"><span class="d">Thứ 6</span><span class="dt">01.01 · lễ</span></th><th scope="col" class="rest"><span class="d">Thứ 7</span><span class="dt">02.01</span></th><th scope="col" class="rest"><span class="d">Chủ nhật</span><span class="dt">03.01</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Điểm một ca</th><td>1</td><td>1</td><td>1</td><td>1</td><td class="rest">2</td><td class="rest">1,5</td><td class="rest">1,5</td></tr>
+        <tr><th scope="row">Cả ngày, ba người trực</th><td>3</td><td>3</td><td>3</td><td>3</td><td class="rest">6</td><td class="rest">4,5</td><td class="rest">4,5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Mỗi ngày ba người trực nên một tuần thường có 24 điểm để chia: 5 ngày thường × 3 ca × 1 điểm, cộng 2 ngày cuối tuần × 3 ca × 1,5 điểm. Tuần 28.12 có một ngày lễ nên là 27 điểm. Với 9 người có mặt, mỗi người gánh trung bình khoảng 2,7 điểm một tuần thường.</p>
+  <p>Các hệ số 1,5 và 2 chỉnh được trong mục Cài đặt của phần mềm.</p>
+
+  <h3 id="luat-truc-chinh"><span class="no">3.3</span>Trực chính tịnh tiến</h3>
+  <p>Mỗi tuần, mỗi người lùi sang ngày kế tiếp. Người trực Chủ nhật tuần này sẽ nghỉ trực chính từ tuần sau. Người vào Thứ 2 là người kế tiếp trong danh sách cán bộ.</p>
+  <p>Trong dữ liệu mẫu có 9 người có mặt mà mỗi tuần chỉ có 7 ca chính, nên mỗi tuần 2 người đến lượt nghỉ trực chính. Một người trực chính 7 tuần liền, từ Thứ 2 đến Chủ nhật, rồi nghỉ 2 tuần. Sau một vòng 9 tuần ai cũng trực đủ mỗi thứ một lần, nên Thứ 7 và Chủ nhật của trực chính tự chia đều.</p>
+  <div class="chips" role="group" aria-label="Chọn một người để xem đường đi của họ qua năm tuần">
+    <button type="button" class="chip" data-person="Sơn" aria-pressed="false">Sơn</button>
+    <button type="button" class="chip" data-person="Minh" aria-pressed="false">Minh</button>
+    <button type="button" class="chip" data-person="Lâm" aria-pressed="false">Lâm</button>
+    <button type="button" class="chip" data-person="Dũng" aria-pressed="false">Dũng</button>
+    <button type="button" class="chip" data-person="Nga" aria-pressed="false">Nga</button>
+    <button type="button" class="chip" data-person="Tâm" aria-pressed="true">Tâm</button>
+    <button type="button" class="chip" data-person="Vinh" aria-pressed="false">Vinh</button>
+    <button type="button" class="chip" data-person="Phong" aria-pressed="false">Phong</button>
+    <button type="button" class="chip" data-person="Khoa" aria-pressed="false">Khoa</button>
+  </div>
+  <p class="path" id="stair-path" aria-live="polite"><b>Tâm:</b> Thứ 7 → Chủ nhật → nghỉ → nghỉ → Thứ 2.</p>
+  <p class="scroll-hint">Vuốt ngang để xem đủ bảy ngày.</p>
+  <div class="table-wrap" role="region" aria-label="Bảng trực chính năm tuần, cuộn ngang được" tabindex="0">
+    <table class="wk" id="stair">
+      <caption><span class="cap">Trực chính năm tuần, 28.12.2026 – 31.01.2027 <small>Đọc theo đường chéo: mỗi tuần một người dịch sang phải một cột.</small></span></caption>
+      <thead><tr><th scope="col" class="lbl-s"><span class="d">Tuần</span></th><th scope="col"><span class="d">Thứ 2</span></th><th scope="col"><span class="d">Thứ 3</span></th><th scope="col"><span class="d">Thứ 4</span></th><th scope="col"><span class="d">Thứ 5</span></th><th scope="col"><span class="d">Thứ 6</span></th><th scope="col" class="rest"><span class="d">Thứ 7</span></th><th scope="col" class="rest"><span class="d">Chủ nhật</span></th><th scope="col" class="wide"><span class="d">Nghỉ trực chính</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">28.12 – 03.01</th><td data-p="Minh">Minh</td><td data-p="Sơn">Sơn</td><td data-p="Khoa">Khoa</td><td data-p="Phong">Phong</td><td data-p="Vinh" class="rest">Vinh</td><td data-p="Tâm" class="rest is-on">Tâm</td><td data-p="Nga" class="rest">Nga</td><td class="off"><span data-p="Lâm">Lâm</span>, <span data-p="Dũng">Dũng</span></td></tr>
+        <tr><th scope="row">04.01 – 10.01</th><td data-p="Lâm">Lâm</td><td data-p="Minh">Minh</td><td data-p="Sơn">Sơn</td><td data-p="Khoa">Khoa</td><td data-p="Phong">Phong</td><td data-p="Vinh" class="rest">Vinh</td><td data-p="Tâm" class="rest is-on">Tâm</td><td class="off"><span data-p="Dũng">Dũng</span>, <span data-p="Nga">Nga</span></td></tr>
+        <tr><th scope="row">11.01 – 17.01</th><td data-p="Dũng">Dũng</td><td data-p="Lâm">Lâm</td><td data-p="Minh">Minh</td><td data-p="Sơn">Sơn</td><td data-p="Khoa">Khoa</td><td data-p="Phong" class="rest">Phong</td><td data-p="Vinh" class="rest">Vinh</td><td class="off"><span data-p="Nga">Nga</span>, <span data-p="Tâm" class="is-on">Tâm</span></td></tr>
+        <tr><th scope="row">18.01 – 24.01</th><td data-p="Nga">Nga</td><td data-p="Dũng">Dũng</td><td data-p="Lâm">Lâm</td><td data-p="Minh">Minh</td><td data-p="Sơn">Sơn</td><td data-p="Khoa" class="rest">Khoa</td><td data-p="Phong" class="rest">Phong</td><td class="off"><span data-p="Tâm" class="is-on">Tâm</span>, <span data-p="Vinh">Vinh</span></td></tr>
+        <tr><th scope="row">25.01 – 31.01</th><td data-p="Tâm" class="is-on">Tâm</td><td data-p="Nga">Nga</td><td data-p="Dũng">Dũng</td><td data-p="Lâm">Lâm</td><td data-p="Minh">Minh</td><td data-p="Sơn" class="rest">Sơn</td><td data-p="Khoa" class="rest">Khoa</td><td class="off"><span data-p="Vinh">Vinh</span>, <span data-p="Phong">Phong</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="legend" aria-label="Chú giải">
+    <li><span class="swatch rest"></span>Ngày nghỉ: Thứ 7, Chủ nhật, ngày lễ</li>
+    <li><span class="swatch on"></span>Người đang chọn</li>
+  </ul>
+  <p><b>Ca chính vẫn tính điểm.</b> Người đang nghỉ trực chính được xếp trực phụ nhiều hơn để điểm cộng dồn vẫn ngang mọi người. Trong bài kiểm thử có một đợt như sau: người chỉ có 2 ca chính được xếp 8 ca phụ, người có 4 ca chính được xếp 6 ca phụ, cả hai cùng 11,5 điểm.</p>
+  <div class="note">
+    <p><b>Kiểu "giãn cuối tuần".</b> Phần mềm còn một kiểu xoay vòng khác: Thứ 7 → Thứ 2 → Thứ 3 → Thứ 4 → Chủ nhật → Thứ 5 → Thứ 6, để hai ca chính cuối tuần của một người cách nhau ít nhất 4 tuần. Kiểu này đang tắt vì đơn vị yêu cầu tịnh tiến. Với kiểu tịnh tiến, ai trực chính Thứ 7 thì tuần sau trực chính Chủ nhật.</p>
+  </div>
+
+  <h3 id="luat-vang"><span class="no">3.4</span>Khi người giữ lượt vắng</h3>
+  <p>Phần mềm phân biệt hai trường hợp, tuỳ người đó lỡ bao nhiêu ngày trực chính của lượt đang đi.</p>
+  <ul>
+    <li><b>Vắng dài ngày thì rời vòng.</b> Nếu người đó lỡ hết các ngày trực chính còn lại của lượt, và còn từ 2 ngày trở lên, họ rời vòng. Những người phía sau dồn lên một ngày và một người kế tiếp vào Thứ 2. Không ai đang nghỉ lượt bị gọi lại.</li>
+    <li><b>Vắng ngắn thì có người trực thay.</b> Nếu chỉ lỡ 1 ngày trực chính, người đó giữ lượt. Hôm đó một người đang nghỉ lượt trực thay, tuần sau mọi thứ đi tiếp như thường. Người chỉ còn ngày Chủ nhật của lượt cũng thuộc trường hợp này.</li>
+  </ul>
+  <p class="scroll-hint">Vuốt ngang để xem đủ bảy ngày.</p>
+  <div class="table-wrap" role="region" aria-label="Bảng ví dụ dồn hàng, cuộn ngang được" tabindex="0">
+    <table class="wk">
+      <caption><span class="cap">Ví dụ dồn hàng: Hải đi học từ 28.12.2026 <small>Hải giữ lượt Thứ 5 tuần 28.12 nhưng vắng cả bốn ngày còn lại của lượt, nên rời vòng.</small></span></caption>
+      <thead><tr><th scope="col" class="lbl"><span class="d">Hàng trực chính</span></th><th scope="col"><span class="d">Thứ 2</span></th><th scope="col"><span class="d">Thứ 3</span></th><th scope="col"><span class="d">Thứ 4</span></th><th scope="col"><span class="d">Thứ 5</span></th><th scope="col"><span class="d">Thứ 6</span></th><th scope="col" class="rest"><span class="d">Thứ 7</span></th><th scope="col" class="rest"><span class="d">Chủ nhật</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lượt tuần 21.12</th><td>Khoa</td><td>Phong</td><td>Hải</td><td>Vinh</td><td>Tâm</td><td class="rest">Nga</td><td class="rest">Dũng</td></tr>
+        <tr><th scope="row">Tuần 28.12 nếu không ai vắng</th><td>Sơn</td><td>Khoa</td><td>Phong</td><td class="gone">Hải</td><td>Vinh</td><td class="rest">Tâm</td><td class="rest">Nga</td></tr>
+        <tr><th scope="row">Tuần 28.12 thực tế</th><td class="chg">Minh</td><td class="chg">Sơn</td><td class="chg">Khoa</td><td class="chg">Phong</td><td>Vinh</td><td class="rest">Tâm</td><td class="rest">Nga</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="legend" aria-label="Chú giải">
+    <li><span class="swatch rest"></span>Ngày nghỉ</li>
+    <li><span class="swatch chg"></span>Người đổi chỗ do dồn hàng</li>
+  </ul>
+  <p>Phong, Khoa và Sơn dồn lên một ngày để lấp chỗ của Hải, Minh vào Thứ 2. Dũng vừa trực Chủ nhật 27.12 vẫn được nghỉ đủ 2 tuần rồi mới vào lại Thứ 2 11.01.</p>
+  <p><b>Chọn người trực thay.</b> Người thay phải đang có mặt và không có lượt trực chính trong tuần. Nếu hôm đó là ngày nghỉ, phần mềm tránh người vừa trực chính ngày nghỉ tuần trước hoặc sắp đến lượt ngày nghỉ tuần sau, rồi chọn người ít ca chính ngày nghỉ nhất trong 4 tuần gần đây, cuối cùng mới xét số dư thấp nhất.</p>
+  <div class="note">
+    <p><b>Vì sao không cho trực thay khi vắng dài ngày.</b> Người thay là người đang nghỉ lượt. Nếu để họ thay suốt mấy tuần thì người vừa trực Chủ nhật xong lại bị kéo về trực chính giữa tuần, trái với kiểu tịnh tiến.</p>
+  </div>
+
+  <h3 id="luat-truc-phu"><span class="no">3.5</span>Trực phụ: điều bắt buộc và điều ưu tiên</h3>
+  <p>Có hai loại luật. Điều bắt buộc thì không bao giờ được vi phạm. Điều ưu tiên thì thuật toán cố đạt nhiều nhất có thể và phải cân giữa chúng với nhau.</p>
+  <p><b>Điều bắt buộc</b></p>
+  <ul>
+    <li>Không xếp người đang vắng hoặc ngoài thời gian tham gia trực.</li>
+    <li>Không ai trực phụ trùng ngày mình trực chính; những người trong tổ trực một ngày phải khác nhau.</li>
+    <li>Mỗi ngày có ít nhất một người tự chủ tốt trong tổ trực.</li>
+    <li>Vòng trực chính phải có từ 7 người trở lên.</li>
+    <li>Khi đổi ca bằng tay cũng vậy: không được để ai có 2 ca trong một ngày, và vẫn phải còn người tự chủ tốt.</li>
+  </ul>
+  <p><b>Điều ưu tiên.</b> Thuật toán cộng mọi mức phạt của một phương án thành một con số gọi là chi phí, rồi tìm phương án có chi phí thấp nhất. Mức phạt càng lớn thì điều đó càng khó bị đem ra đánh đổi.</p>
+  <div class="table-wrap">
+    <table class="stack">
+      <caption><span class="cap">Thang ưu tiên của thuật toán, từ nặng đến nhẹ</span></caption>
+      <thead><tr><th scope="col">Bậc</th><th scope="col">Điều thuật toán tránh hoặc hướng tới</th><th scope="col" class="num">Mức phạt</th></tr></thead>
+      <tbody>
+        <tr><td class="tier" data-label="Bậc">Bắt buộc</td><td>Một ngày mà cả tổ trực đều là người cần hỗ trợ</td><td class="num" data-label="Mức phạt">1000</td></tr>
+        <tr><td class="tier" data-label="Bậc">Rất mạnh</td><td>Một người trực hai ngày liền <small>Ba ngày liền tính gấp ba.</small></td><td class="num" data-label="Mức phạt">60</td></tr>
+        <tr><td class="tier" data-label="Bậc">Rất mạnh</td><td>Một người có từ 2 ca ngày nghỉ trong một tuần</td><td class="num" data-label="Mức phạt">50</td></tr>
+        <tr><td class="tier" data-label="Bậc">Rất mạnh</td><td>Số người cần hỗ trợ trong một ngày lệch khỏi tỷ lệ chung của những người có mặt</td><td class="num" data-label="Mức phạt">20</td></tr>
+        <tr><td class="tier" data-label="Bậc">Ưu tiên</td><td>Mỗi lượt một người được nghỉ trọn Thứ 6, Thứ 7, Chủ nhật <small>Đây là điểm thưởng, làm giảm chi phí.</small></td><td class="num" data-label="Mức phạt">−20</td></tr>
+        <tr><td class="tier" data-label="Bậc">Công bằng</td><td>Điểm cộng dồn của một người lệch khỏi trung bình</td><td class="num" data-label="Mức phạt">10</td></tr>
+        <tr><td class="tier" data-label="Bậc">Công bằng</td><td>Số ca lễ dài của một người lệch khỏi trung bình</td><td class="num" data-label="Mức phạt">8</td></tr>
+        <tr><td class="tier" data-label="Bậc">Công bằng</td><td>Một người quá 3 tuần liền không được nghỉ trọn cuối tuần <small>Tuần thứ 4 phạt 6, tuần thứ 5 phạt 12, từ tuần thứ 6 phạt 18 mỗi tuần.</small></td><td class="num" data-label="Mức phạt">6</td></tr>
+        <tr><td class="tier" data-label="Bậc">Giữ sức</td><td>Hai ca của một người chỉ cách nhau một ngày</td><td class="num" data-label="Mức phạt">6</td></tr>
+        <tr><td class="tier" data-label="Bậc">Giữ sức</td><td>Ba ca cách nhật của một người trong năm ngày, cộng thêm</td><td class="num" data-label="Mức phạt">6</td></tr>
+        <tr><td class="tier" data-label="Bậc">Giữ sức</td><td>Một người quá 2 ca trong một tuần</td><td class="num" data-label="Mức phạt">6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Năm dòng tính theo bình phương phần vượt, nên lệch càng nhiều thì phạt càng nặng: 2 ca ngày nghỉ trong tuần, tỷ lệ năng lực, điểm cộng dồn, ca lễ dài và quá 2 ca trong tuần.</p>
+  <p><b>Ba điều phải giữ khi chỉnh thang này</b></p>
+  <ul>
+    <li>Một kỳ nghỉ trọn không bao giờ được đổi lấy việc ai đó trực hai ngày liền hay gánh 2 ca ngày nghỉ trong tuần thường. Mức thưởng 20 cộng mức phạt chuỗi cao nhất 18 là 38, nhỏ hơn cả 50 lẫn 60.</li>
+    <li>Trực hai ngày liền phải nặng hơn hẳn tổng mức phạt của kiểu trực cách nhật. Nếu không, tuần tăng cường sẽ đổi cách nhật lấy hai ngày liền.</li>
+    <li>Mức công bằng giữ ở 10. Thử tăng lên 20 thì cấu hình có xếp loại năng lực bắt đầu xuất hiện trực hai ngày liền.</li>
+  </ul>
+
+  <h3 id="luat-nghi-tron"><span class="no">3.6</span>Nghỉ trọn Thứ 6 – Chủ nhật</h3>
+  <p>Người trực Thứ 7 không thể trực Thứ 6 hay Chủ nhật, vì như vậy là trực hai ngày liền. Nếu chia mỗi người một ca cuối tuần thì cả 9 người đều dính. Cách cho nhiều người nghỉ trọn nhất là gộp: ba người gánh cả Thứ 6 lẫn Chủ nhật, ba người khác trực Thứ 7, ba người còn lại nghỉ trọn ba ngày.</p>
+  <div class="table-wrap">
+    <table class="wk narrow">
+      <caption><span class="cap">Ba ngày cuối tuần 08 – 10.01.2027</span></caption>
+      <thead><tr><th scope="col" class="lbl"><span class="d">Vai trò</span></th><th scope="col"><span class="d">Thứ 6</span><span class="dt">08.01</span></th><th scope="col" class="rest"><span class="d">Thứ 7</span><span class="dt">09.01</span></th><th scope="col" class="rest"><span class="d">Chủ nhật</span><span class="dt">10.01</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trực chính</th><td>Phong</td><td class="rest">Vinh</td><td class="rest">Tâm</td></tr>
+        <tr><th scope="row">Trực phụ</th><td>Minh, Tâm</td><td class="rest">Dũng, Sơn</td><td class="rest">Phong, Minh</td></tr>
+        <tr><th scope="row">Nghỉ trọn ba ngày</th><td colspan="3">Lâm, Nga, Khoa</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Nhóm gánh Thứ 6 và Chủ nhật là Phong, Minh, Tâm. Nhóm trực Thứ 7 là Vinh, Dũng, Sơn. Nghỉ trọn ba ngày: Lâm, Nga, Khoa. Các tuần sau lượt nghỉ trọn xoay sang người khác: trong bốn tuần 04.01 – 31.01, cả 9 người đều được nghỉ trọn ít nhất một lần.</p>
+  <p>Mức tối đa mỗi tuần là số người có mặt trừ đi hai lần số người trực mỗi ngày: 9 − 2 × 3 = 3 người. Khi chỉ một người trực phụ thì là 9 − 2 × 2 = 5 người.</p>
+  <p>Thuật toán còn nhìn trước: ai sắp vào ba tuần trực chính Thứ 6, Thứ 7, Chủ nhật thì được ưu tiên nghỉ trọn ở tuần cuối đợt, trước khi chuỗi bận cuối tuần đó bắt đầu.</p>
+  <div class="note">
+    <p><b>Hệ quả cần biết.</b> Trong lịch sẽ thường thấy một người trực cả Thứ 6 lẫn Chủ nhật. Đó là chủ ý, không phải lỗi. Tuần có ngày lễ rơi vào Thứ 6 (như 01.01.2027) thì cả ba ngày đều là ngày nghỉ, không gộp được, nên tuần đó không ai nghỉ trọn.</p>
+  </div>
+
+  <h3 id="luat-can-diem"><span class="no">3.7</span>Cân điểm cộng dồn</h3>
+  <p>Lịch được xếp mỗi lần một đợt, nhưng cái được cân là số dư cộng dồn của từng người, không xoá về 0 mỗi tháng. Ai đang thấp điểm thì đợt này được ưu tiên nhận ca cuối tuần, ngày lễ.</p>
+  <ul class="formula" aria-label="Cách tính số dư của một người">
+    <li class="head">Số dư của một người bằng</li>
+    <li><span class="op"></span><span>điểm các ca đã trực trong lịch do phần mềm xếp (nhân hệ số nếu được giảm định mức)</span></li>
+    <li><span class="op">+</span><span>điểm ghi công những ngày đi học, công tác</span></li>
+    <li><span class="op">+</span><span>điểm khởi đầu, nếu là người mới vào</span></li>
+    <li><span class="op">+</span><span>50% độ lệch của người đó so với trung bình trong lịch cũ</span></li>
+  </ul>
+  <ul>
+    <li><b>Kế thừa lịch cũ.</b> Lịch cũ (trong dữ liệu mẫu là 12 tuần 05.10 – 27.12.2026) được xếp tay theo luật khác. Chỉ một nửa phần chênh lệch của mỗi người so với trung bình được mang sang. Mức 50% chỉnh được: 0% là ai cũng bắt đầu ngang nhau, 100% là tính đủ.</li>
+    <li><b>Người mới vào</b> bắt đầu ở mức trung bình của tập thể tại tuần họ vào, không phải trực bù những tuần chưa tham gia.</li>
+    <li><b>Đi học, công tác</b> (và thời gian chưa bắt đầu hoặc đã kết thúc tham gia trực): mỗi ngày vắng được ghi phần điểm bằng một người có mặt hôm đó. Ví dụ ngày thường có 3 người trực và 9 người có mặt, mỗi người vắng được ghi 3 ÷ 9 × 1 = 0,33 điểm.</li>
+    <li><b>Nghỉ phép</b> không được ghi công. Khi về, số dư thấp hơn nên được xếp bù dần.</li>
+    <li><b>Giảm định mức.</b> Chỉ huy có thể giảm 0 – 50% cho người làm việc nặng nhọc. Điểm thực trực của họ được nhân với 1 ÷ (1 − mức giảm) khi vào sổ, nên họ đạt mức chung với ít ca hơn. Mức giảm có hiệu lực từ tuần được chọn, các tuần trước giữ nguyên.</li>
+  </ul>
+  <p>Điểm thực trực của 9 người có mặt trong 5 tuần 28.12.2026 – 31.01.2027, từ cao xuống thấp:</p>
+  <ul class="strip" aria-label="Điểm thực trực của chín người, từ cao xuống thấp">
+    <li>15</li>
+    <li>15</li>
+    <li>14,5</li>
+    <li>14,5</li>
+    <li>13</li>
+    <li>13</li>
+    <li>13</li>
+    <li>13</li>
+    <li class="mark">12</li>
+  </ul>
+  <p>Tổng là 123 điểm, đúng bằng 27 điểm của tuần có lễ cộng 4 tuần thường × 24 điểm. Ô được đánh dấu là người đang được giảm định mức 15%: 12 điểm thực trực được tính như 14,1 điểm, ngang với trung bình 13,9 của tám người còn lại.</p>
+  <div class="note">
+    <p><b>Một tuần hay một đợt riêng lẻ không đều là bình thường.</b> Trong các lần đo, một đợt riêng lẻ có thể lệch 2,5 – 3,8 điểm giữa người cao nhất và người thấp nhất, còn số dư cộng dồn chỉ lệch 1,0 – 1,7 điểm. Phần lệch của đợt này được bù ở đợt sau.</p>
+  </div>
+
+  <h3 id="luat-le"><span class="no">3.8</span>Ngày lễ ngắn và lễ dài</h3>
+  <ul>
+    <li><b>Lễ ngắn</b> (1 – 2 ngày): ca trực chỉ được tính 2 điểm, không có gì thêm.</li>
+    <li><b>Lễ dài</b> (như Tết Nguyên đán): ngoài 2 điểm vào sổ chung, mỗi ca còn được đếm trong một sổ riêng. Thuật toán chia đều số ca lễ dài theo đầu người, để không ai đổi ca Tết lấy ca ngày thường. Ca lễ dài cũng có thể sửa tay bằng chức năng Đổi ca.</li>
+  </ul>
+  <div class="table-wrap">
+    <table class="stack">
+      <caption><span class="cap">Ngày lễ năm 2027 đã khai trong phần mềm</span></caption>
+      <thead><tr><th scope="col">Dịp</th><th scope="col">Ngày</th><th scope="col">Loại</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Tết Dương lịch</th><td data-label="Ngày">01.01</td><td data-label="Loại">Lễ ngắn</td></tr>
+        <tr><th scope="row">Tết Nguyên đán</th><td data-label="Ngày">04.02 – 10.02 (7 ngày)</td><td data-label="Loại">Lễ dài</td></tr>
+        <tr><th scope="row">Giỗ Tổ Hùng Vương</th><td data-label="Ngày">16.04</td><td data-label="Loại">Lễ ngắn</td></tr>
+        <tr><th scope="row">30/4 – 1/5</th><td data-label="Ngày">30.04 – 01.05</td><td data-label="Loại">Lễ ngắn</td></tr>
+        <tr><th scope="row">Quốc khánh</th><td data-label="Ngày">02.09</td><td data-label="Loại">Lễ ngắn</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Trong bài kiểm thử, 7 ngày Tết có 21 ca chia cho 9 người có mặt: mỗi người 2 hoặc 3 ca.</p>
+
+  <h3 id="luat-nang-luc"><span class="no">3.9</span>Năng lực: tự chủ tốt và cần hỗ trợ</h3>
+  <p>Mỗi cán bộ được chỉ huy xếp một trong hai loại: "Tự chủ tốt" hoặc "Cần hỗ trợ". Trong dữ liệu mẫu, 3 trong 9 người có mặt được xếp loại cần hỗ trợ.</p>
+  <ul>
+    <li><b>Bắt buộc:</b> ngày nào trong tổ trực cũng có ít nhất một người tự chủ tốt. Điều này được kiểm cả khi xếp tự động lẫn khi đổi ca bằng tay.</li>
+    <li><b>Ưu tiên:</b> số người cần hỗ trợ mỗi ngày được giữ sát tỷ lệ chung, để không có ngày dồn hai người cần hỗ trợ trong khi ngày khác không có ai.</li>
+  </ul>
+  <p>Trong bài kiểm thử với 4 trong 9 người cần hỗ trợ, trên 63 ngày: không ngày nào cả ba người trực đều cần hỗ trợ, 43 ngày có đúng 1 người và 20 ngày có 2 người.</p>
+
+  <h3 id="luat-tang-cuong"><span class="no">3.10</span>Tăng cường, công tác, đi học</h3>
+  <ul>
+    <li><b>Trực tăng cường</b> được khai ở mục "Cán bộ &amp; nghỉ phép" theo khoảng ngày, bằng một trong hai cách: theo tỷ lệ quân số có mặt (làm tròn lên) hoặc theo số người mỗi ngày. Ví dụ tăng cường 50% khi có 9 người có mặt là 5 người trực mỗi ngày: 1 chính và 4 phụ.</li>
+    <li>Người trực tăng cường được tính điểm như ca thường và cũng được xét khoảng cách giữa các ca.</li>
+    <li><b>Công tác và đi học</b> được khai ở cùng mục đó, kèm loại vắng mặt. Hai loại này được ghi công như mục 3.7.</li>
+    <li><b>Sổ phụ</b> ở mục Thống kê ghi riêng cho từng người: số ca tăng cường, số ngày công tác, số ngày đi học và số điểm được ghi công.</li>
+  </ul>
+  <p>Cán bộ không bị xoá khỏi danh sách khi chuyển đi. Phần mềm ghi ngày bắt đầu hoặc ngày kết thúc tham gia trực; ngoài khoảng đó họ không bị xếp.</p>
+
+  <h3 id="luat-doi-ca"><span class="no">3.11</span>Đổi ca, trực trả và xếp lại</h3>
+  <ul>
+    <li><b>Đổi ca</b> có hai cách: hai người đổi ca cho nhau, hoặc một người trực thay. Phần mềm chỉ đưa ra những lựa chọn không làm ai có 2 ca trong một ngày và vẫn giữ được người tự chủ tốt.</li>
+    <li><b>Điểm tính cho người thực sự trực.</b></li>
+    <li><b>Trực trả.</b> Khi chọn "trực thay, sẽ trực trả sau", phần mềm ghi một khoản cần trực trả và nhắc ở đầu màn hình Lịch trực cho đến khi trả xong hoặc hai người báo đã tự thu xếp.</li>
+    <li><b>Xếp lại từ một tuần.</b> Các tuần trước đó giữ nguyên; tuần được chọn và các tuần sau được xếp lại, cho ra một bản khác. Những lần đổi ca đã ghi trong các tuần bị xếp lại sẽ mất. Tuần thuộc lịch cũ không xếp lại được.</li>
+  </ul>
+</section>
+
+<section id="thuat-toan" aria-labelledby="h-thuat-toan">
+  <h2 id="h-thuat-toan"><span class="no">4</span>Thuật toán tìm tổ trực phụ</h2>
+  <p>Trực chính đã cố định theo vòng. Phần khó là chọn người trực phụ cho từng ngày của cả đợt. Với 9 người và 28 ngày, số cách xếp nhiều đến mức không thể thử hết, nên phần mềm dùng một cách tìm gần đúng có tên là tôi luyện mô phỏng.</p>
+  <p><b>Hình dung.</b> Giống một người xếp lịch kiên nhẫn: xếp thử một bản, rồi liên tục thử đổi một chỗ, thấy tốt hơn thì giữ. Khác ở hai điểm. Máy thử khoảng 240.000 lần đổi cho mỗi tuần. Và lúc đầu máy chấp nhận cả những lần đổi làm lịch xấu đi một chút, để không bị kẹt ở một bản "tạm được".</p>
+  <ol class="steps">
+    <li><p><b>Xếp thử một bản bất kỳ nhưng hợp lệ.</b> Mỗi ngày lấy đủ số người trong danh sách những người được phép trực hôm đó.</p></li>
+    <li><p><b>Thử một nước đi.</b> Có hai kiểu, mỗi kiểu chiếm một nửa số lần thử: thay một người trong một ca bằng một người khác được phép trực hôm đó, hoặc cho hai người ở hai ca bất kỳ đổi chỗ cho nhau.</p></li>
+    <li><p><b>Tính lại chi phí.</b> Chỉ phần liên quan đến hai người và hai ngày vừa đụng tới được tính lại, nên mỗi nước đi rất nhanh.</p></li>
+    <li><p><b>Quyết định giữ hay bỏ.</b> Nước đi làm chi phí giảm thì luôn giữ. Nước đi làm chi phí tăng thì vẫn có thể được giữ, với xác suất giảm dần theo "nhiệt độ". Nhiệt độ hạ từ 12 xuống 0,05 trong suốt quá trình.</p></li>
+    <li><p><b>Leo đồi.</b> Khi nhiệt độ đã thấp, thuật toán quét lại toàn bộ và chỉ nhận những nước đi làm chi phí giảm. Nó dừng khi không còn nước nào như vậy, hoặc sau 40 vòng quét.</p></li>
+    <li><p><b>Làm 4 lượt, lấy lượt tốt nhất.</b> Mỗi lượt bắt đầu từ một bản xếp thử khác nhau.</p></li>
+  </ol>
+  <ul class="formula" aria-label="Hàm chi phí của một phương án">
+    <li class="head">Chi phí của một phương án bằng</li>
+    <li><span class="op"></span><span>tổng các mức phạt giữ sức, ngày nghỉ và tỷ lệ năng lực (bảng ở mục 3.5)</span></li>
+    <li><span class="op">+</span><span>10 × tổng bình phương độ lệch số dư của từng người so với trung bình</span></li>
+    <li><span class="op">+</span><span>8 × tổng bình phương độ lệch số ca lễ dài của từng người so với trung bình</span></li>
+    <li><span class="op">−</span><span>20 × số lượt nghỉ trọn Thứ 6 – Chủ nhật</span></li>
+  </ul>
+  <ul>
+    <li><b>Cùng dữ liệu thì luôn ra cùng một lịch.</b> Phần ngẫu nhiên được gieo từ ngày Thứ 2 đầu đợt và số lần đã xếp lại. Bấm "Xếp lại" thì số lần tăng lên, nên ra một bản khác.</li>
+    <li><b>Tốc độ.</b> Một đợt 4 tuần xếp xong trong khoảng 0,1 – 0,2 giây trên máy dùng để đo.</li>
+    <li><b>Khoảng cách giữa các ca</b> được xét cả với bốn ngày cuối của tuần liền trước và lượt trực chính bốn ngày đầu của tuần liền sau, nên thuật toán cũng tránh việc một người trực Chủ nhật cuối đợt rồi Thứ 2 đầu đợt sau.</li>
+  </ul>
+</section>
+
+<section id="vi-du" aria-labelledby="h-vi-du">
+  <h2 id="h-vi-du"><span class="no">5</span>Lần theo một tuần mẫu</h2>
+  <p>Dưới đây là tuần 04.01 – 10.01.2027 của bộ dữ liệu mẫu, đúng như phần mềm đã xếp, rồi soi lại từng luật trên tuần đó.</p>
+  <p class="scroll-hint">Vuốt ngang để xem đủ bảy ngày.</p>
+  <div class="table-wrap" role="region" aria-label="Bảng lịch trực tuần 04.01, cuộn ngang được" tabindex="0">
+    <table class="wk">
+      <caption><span class="cap">Lịch trực tuần 04.01 – 10.01.2027</span></caption>
+      <thead><tr><th scope="col" class="lbl"><span class="d">Vai trò</span></th><th scope="col"><span class="d">Thứ 2</span><span class="dt">04.01</span></th><th scope="col"><span class="d">Thứ 3</span><span class="dt">05.01</span></th><th scope="col"><span class="d">Thứ 4</span><span class="dt">06.01</span></th><th scope="col"><span class="d">Thứ 5</span><span class="dt">07.01</span></th><th scope="col"><span class="d">Thứ 6</span><span class="dt">08.01</span></th><th scope="col" class="rest"><span class="d">Thứ 7</span><span class="dt">09.01</span></th><th scope="col" class="rest"><span class="d">Chủ nhật</span><span class="dt">10.01</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Lịch phòng (trực chính)</th><td>Lâm</td><td>Minh</td><td>Sơn</td><td>Khoa</td><td>Phong</td><td class="rest">Vinh</td><td class="rest">Tâm</td></tr>
+        <tr><th scope="row">Trực phụ</th><td>Vinh</td><td>Nga</td><td>Phong</td><td>Lâm</td><td>Minh</td><td class="rest">Dũng</td><td class="rest">Phong</td></tr>
+        <tr><th scope="row">Trực phụ</th><td>Dũng</td><td>Tâm</td><td>Dũng</td><td>Nga</td><td>Tâm</td><td class="rest">Sơn</td><td class="rest">Minh</td></tr>
+        <tr><th scope="row">Điểm một ca</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="rest">1,5</td><td class="rest">1,5</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption><span class="cap">Số ca và điểm của từng người trong tuần đó</span></caption>
+      <thead><tr><th scope="col">Người</th><th scope="col">Các ca trong tuần</th><th scope="col" class="num">Điểm</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Minh</th><td>Thứ 3 (chính), Thứ 6 (phụ), Chủ nhật (phụ)</td><td class="num">3,5</td></tr>
+        <tr><th scope="row">Dũng</th><td>Thứ 2 (phụ), Thứ 4 (phụ), Thứ 7 (phụ)</td><td class="num">3,5</td></tr>
+        <tr><th scope="row">Tâm</th><td>Thứ 3 (phụ), Thứ 6 (phụ), Chủ nhật (chính)</td><td class="num">3,5</td></tr>
+        <tr><th scope="row">Phong</th><td>Thứ 4 (phụ), Thứ 6 (chính), Chủ nhật (phụ)</td><td class="num">3,5</td></tr>
+        <tr><th scope="row">Sơn</th><td>Thứ 4 (chính), Thứ 7 (phụ)</td><td class="num">2,5</td></tr>
+        <tr><th scope="row">Vinh</th><td>Thứ 2 (phụ), Thứ 7 (chính)</td><td class="num">2,5</td></tr>
+        <tr><th scope="row">Lâm</th><td>Thứ 2 (chính), Thứ 5 (phụ)</td><td class="num">2</td></tr>
+        <tr><th scope="row">Nga</th><td>Thứ 3 (phụ), Thứ 5 (phụ)</td><td class="num">2</td></tr>
+        <tr><th scope="row">Khoa</th><td>Thứ 5 (chính)</td><td class="num">1</td></tr>
+        <tr><th scope="row">Cộng</th><td>21 ca</td><td class="num">24</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="steps">
+    <li><p><b>Trực chính lùi một ngày.</b> Tuần trước là Minh, Sơn, Khoa, Phong, Vinh, Tâm, Nga. Tuần này ai cũng dịch sang phải một cột. Nga vừa trực Chủ nhật 03.01 nên nghỉ trực chính, Lâm vào Thứ 2. Dũng đang ở tuần nghỉ thứ hai.</p></li>
+    <li><p><b>Không ai có 2 ca trong một ngày.</b> Mỗi cột là ba người khác nhau.</p></li>
+    <li><p><b>Không ai trực hai ngày liền.</b> Kể cả khi nối với Chủ nhật 03.01: hôm đó Nga, Phong, Khoa trực, và không ai trong ba người trực Thứ 2 04.01.</p></li>
+    <li><p><b>Không ai gánh 2 ca ngày nghỉ.</b> Thứ 7 là Vinh, Dũng, Sơn. Chủ nhật là Tâm, Phong, Minh.</p></li>
+    <li><p><b>Ba người nghỉ trọn cuối tuần.</b> Phong, Minh, Tâm trực cả Thứ 6 lẫn Chủ nhật, nhờ vậy Lâm, Nga, Khoa nghỉ trọn ba ngày.</p></li>
+    <li><p><b>Điểm trong tuần không đều, và điều đó đúng luật.</b> Có người 3,5 điểm, có người 1 điểm, tổng 24. Thuật toán cân số dư cộng dồn chứ không ép đều từng tuần.</p></li>
+    <li><p><b>Một chỗ chưa đẹp.</b> Phong có ba ca trong năm ngày: Thứ 4, Thứ 6, Chủ nhật. Trong các lần đo, kiểu này hiếm gặp khi không có xếp loại năng lực (khoảng 1 lần trong 14 tuần) và nhiều hơn hẳn khi có (6 lần), nên nhiều khả năng đây là cái giá của việc vừa gộp Thứ 6 với Chủ nhật vừa giữ tỷ lệ năng lực mỗi ngày (<a href="#gioi-han">mục 8</a>).</p></li>
+  </ol>
+  <p>Trong phần mềm, bấm vào tên một người ở bất kỳ ô nào sẽ hiện lời giải thích cho ô đó. Dưới đây là nguyên văn một lời giải thích do phần mềm sinh ra trong bài kiểm thử, cho ô trực chính Thứ 6 01.01.2027:</p>
+  <blockquote>
+    <p>Vinh — Lịch phòng, Thứ 6 01.01</p>
+    <ul>
+      <li>Ngày lễ (Tết Dương lịch): ca này tính 2 điểm.</li>
+      <li>Trực chính theo vòng xoay tịnh tiến: tuần trước lượt của Vinh là Thứ 5, tuần này lùi sang Thứ 6.</li>
+      <li>Trong đợt 07.12.2026 – 03.01.2027: Vinh có 4 ca chính và 3 ca phụ, gồm 1 ca cuối tuần, 1 ca ngày lễ — 8,5 điểm; trung bình mỗi người 9 điểm.</li>
+      <li>Trước khi xếp tháng này, số dư của Vinh cao hơn người thấp nhất 1,8 điểm (đứng thứ 8/11 tính từ thấp lên). Số dư càng thấp càng được ưu tiên nhận ca cuối tuần, ngày lễ.</li>
+      <li>Ca liền trước: phụ Thứ 2 28.12 (cách 4 ngày). Chưa có ca nào sau ca này.</li>
+    </ul>
+  </blockquote>
+</section>
+
+<section id="kiem-thu" aria-labelledby="h-kiem-thu">
+  <h2 id="h-kiem-thu"><span class="no">6</span>Các bài kiểm thử</h2>
+  <p>Phần lớn các luật ở mục 3 có bài kiểm thử tự động canh giữ; những chỗ chưa có được nêu ở <a href="#gh-kiem-thu">mục 8.3</a>. Một bài kiểm thử dựng một tình huống, cho thuật toán xếp lịch, rồi đối chiếu kết quả với điều luật đòi hỏi. Sửa mã mà làm hỏng một luật thì bài tương ứng sẽ trượt.</p>
+  <p><b>Kết quả lần chạy khi soạn trang này: 31 bài đạt, 0 bài trượt.</b> Hai bài còn lại là hai bài đo: bảng đo chất lượng ở <a href="#do-luong">mục 7</a> và bài thử 84 cách xếp loại năng lực ở <a href="#gh-thuat-toan">mục 8.2</a>. Chúng được để riêng và chỉ chạy khi cần.</p>
+  <pre tabindex="0" aria-label="Lệnh chạy kiểm thử"><code>cd src-tauri
+
+# chạy 31 bài kiểm thử
+cargo test
+
+# in bảng đo chất lượng
+cargo test quality_report -- --nocapture --ignored
+
+# thử 84 cách xếp loại năng lực, khoảng 1 phút
+cargo test rank_choices_report -- --nocapture --ignored</code></pre>
+
+  <div class="filter">
+    <label for="test-q">Tìm bài kiểm thử</label>
+    <input id="test-q" type="search" placeholder="Ví dụ: nghỉ trọn, tết, giảm định mức" autocomplete="off">
+    <div class="chips" role="group" aria-label="Lọc theo nhóm">
+      <button type="button" class="chip" data-group="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="chip" data-group="diem" aria-pressed="false">Điểm và đợt</button>
+      <button type="button" class="chip" data-group="chinh" aria-pressed="false">Trực chính</button>
+      <button type="button" class="chip" data-group="can" aria-pressed="false">Cân điểm</button>
+      <button type="button" class="chip" data-group="gian" aria-pressed="false">Giãn ca</button>
+      <button type="button" class="chip" data-group="quan" aria-pressed="false">Quân số</button>
+      <button type="button" class="chip" data-group="le" aria-pressed="false">Lễ, năng lực</button>
+      <button type="button" class="chip" data-group="du-lieu" aria-pressed="false">Đổi ca, dữ liệu</button>
+    </div>
+  </div>
+  <p class="count" id="test-count" aria-live="polite">Đang hiện 33 trên 33 bài.</p>
+  <div class="table-wrap">
+    <table class="stack" id="tests">
+      <caption><span class="cap">33 bài kiểm thử, xếp theo nhóm luật</span></caption>
+      <thead><tr><th scope="col" class="c-name">Bài kiểm thử</th><th scope="col">Bài này đòi hỏi điều gì</th><th scope="col" class="c-result">Kết quả</th></tr></thead>
+
+      <tbody data-group="diem">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Điểm và đợt <small>2 bài</small></th></tr>
+        <tr class="t"><th scope="row">Điểm từng loại ngày <small><code>weights_<wbr>distinguish_<wbr>weekend_<wbr>and_<wbr>holiday</code></small></th><td>Tuần 28.12.2026 được chấm đúng 1, 1, 1, 1, 2, 1,5, 1,5: ngày lễ 01.01 là 2 điểm, Thứ 7 và Chủ nhật 1,5.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Một đợt gồm những tuần nào <small><code>month_<wbr>batch_<wbr>covers_<wbr>weeks_<wbr>starting_<wbr>in_<wbr>month</code></small></th><td>Đợt gồm đúng các tuần có Thứ 2 trong tháng: tháng 01/2027 là bốn tuần 04, 11, 18, 25.01; đợt bắt đầu 28.12 chỉ có một tuần.</td><td data-label="Kết quả">Đạt</td></tr>
+      </tbody>
+
+      <tbody data-group="chinh">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Trực chính <small>6 bài</small></th></tr>
+        <tr class="t"><th scope="row">Khớp với lịch cũ <small><code>ring_<wbr>matches_<wbr>legacy_<wbr>schedule</code></small></th><td>Công thức vòng xoay cho ra đúng hàng trực chính của 12 tuần lịch cũ xếp tay, trừ đúng một ô đã đổi tay ở tuần 21.12.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Lùi một ngày, nghỉ sau Chủ nhật <small><code>main_<wbr>duty_<wbr>moves_<wbr>one_<wbr>day_<wbr>a_<wbr>week_<wbr>and_<wbr>rests_<wbr>after_<wbr>sunday</code></small></th><td>Qua 4 đợt: ai cũng lùi đúng một ngày mỗi tuần và giữ nguyên thứ tự; người trực Chủ nhật không có lượt ở tuần sau, nghỉ đúng 2 tuần rồi vào lại Thứ 2; chỉ người vắng mới rời vòng.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Vắng ngắn giữ lượt, vắng dài rời vòng <small><code>short_<wbr>absence_<wbr>keeps_<wbr>the_<wbr>turn_<wbr>and_<wbr>long_<wbr>absence_<wbr>leaves_<wbr>it</code></small></th><td>Đi công tác 3 ngày, lỡ một ngày trực chính: giữ lượt, hôm đó một người đang nghỉ lượt trực thay, tuần sau trực tiếp như thường. Đi học dài ngày: rời vòng. Người chỉ còn ngày Chủ nhật của lượt thì luôn giữ lượt.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Không dính ngày nghỉ hai tuần liền <small><code>nobody_<wbr>gets_<wbr>main_<wbr>duty_<wbr>on_<wbr>rest_<wbr>days_<wbr>two_<wbr>weeks_<wbr>running_<wbr>after_<wbr>legacy</code></small></th><td>Người trực thay không bị trực chính ngày nghỉ hai tuần liền khi nối từ lịch cũ sang lịch mới.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Kiểu giãn cuối tuần <small><code>spread_<wbr>order_<wbr>never_<wbr>gives_<wbr>main_<wbr>weekends_<wbr>in_<wbr>a_<wbr>row</code></small></th><td>Với kiểu xoay vòng tuỳ chọn (đang tắt): không ai trực chính cuối tuần hai tuần liền; qua 3 vòng ai cũng trực mỗi thứ đúng 3 lần.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Khởi đầu với danh sách hiện tại <small><code>app_<wbr>starts_<wbr>with_<wbr>current_<wbr>staff_<wbr>list</code></small></th><td>Danh sách 11 người, hai người đi học từ 28.12: hàng trực chính tuần 28.12 đúng như mong đợi, người đi học được ghi công, người vừa trực Chủ nhật nghỉ 2 tuần rồi vào Thứ 2; số dư lệch không quá 2,5 điểm.</td><td data-label="Kết quả">Đạt</td></tr>
+      </tbody>
+
+      <tbody data-group="can">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Cân điểm <small>7 bài</small></th></tr>
+        <tr class="t"><th scope="row">Cân điểm qua 5 đợt <small><code>months_<wbr>are_<wbr>valid_<wbr>and_<wbr>balanced_<wbr>at_<wbr>month_<wbr>end</code></small></th><td>Mỗi ngày ba người khác nhau; tuần thường không ai 2 ca ngày nghỉ; số dư cộng dồn lệch không quá 1,5 điểm; trong một đợt lệch không quá 3,0 (đợt đầu) và 2,5 (các đợt sau).</td><td data-label="Kết quả">Đạt. Lệch 1,5 / 1,5 / 1 / 1,5 điểm</td></tr>
+        <tr class="t"><th scope="row">Kế thừa lịch cũ <small><code>inheritance_<wbr>softens_<wbr>legacy_<wbr>gap</code></small></th><td>Mức 50% mang sang đúng một nửa độ lệch của lịch cũ; mức 0% thì mọi người bắt đầu bằng nhau.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Chín người vẫn cân <small><code>nine_<wbr>people_<wbr>still_<wbr>balance_<wbr>by_<wbr>month</code></small></th><td>Với 9 người: mỗi người 9 – 12 ca một đợt, số dư lệch không quá 2,0 điểm.</td><td data-label="Kết quả">Đạt. Lệch 1,3 điểm</td></tr>
+        <tr class="t"><th scope="row">Nghỉ trực chính thì bù ca phụ <small><code>people_<wbr>off_<wbr>main_<wbr>duty_<wbr>are_<wbr>made_<wbr>up_<wbr>with_<wbr>sub_<wbr>duty</code></small></th><td>Người đến lượt nghỉ trực chính được xếp trực phụ nhiều hơn, để điểm ngang với người trực chính nhiều.</td><td data-label="Kết quả">Đạt. 2 chính + 8 phụ và 4 chính + 6 phụ cùng 11,5 điểm</td></tr>
+        <tr class="t"><th scope="row">Giảm định mức có tác dụng <small><code>relief_<wbr>lowers_<wbr>a_<wbr>persons_<wbr>share_<wbr>of_<wbr>duty_<wbr>points</code></small></th><td>Người được giảm 20% có điểm thực trực bằng 72 – 88% người khác.</td><td data-label="Kết quả">Đạt. 32 so với 40,1 điểm, tỷ lệ 0,80</td></tr>
+        <tr class="t"><th scope="row">Mức giảm theo mốc tuần <small><code>relief_<wbr>applies_<wbr>from_<wbr>its_<wbr>week_<wbr>and_<wbr>keeps_<wbr>earlier_<wbr>weeks</code></small></th><td>Mức giảm có hiệu lực từ tuần được chọn, các tuần trước giữ mức cũ. Đổi 20% sang 10% rồi bỏ hẳn: mỗi giai đoạn giữ đúng mức của nó.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Mức giảm không mất khi xếp lại <small><code>relief_<wbr>survives_<wbr>deleting_<wbr>and_<wbr>rescheduling_<wbr>weeks</code></small></th><td>Xoá đợt rồi xếp lại, mức giảm vẫn còn tác dụng và không để lại khoản bù trừ sai trong sổ.</td><td data-label="Kết quả">Đạt. Tỷ lệ 0,80</td></tr>
+      </tbody>
+
+      <tbody data-group="gian">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Giãn ca và nghỉ trọn cuối tuần <small>4 bài</small></th></tr>
+        <tr class="t"><th scope="row">Các ca của một người được giãn ra <small><code>shifts_<wbr>of_<wbr>one_<wbr>person_<wbr>are_<wbr>spaced_<wbr>out</code></small></th><td>Hai cấu hình quân số: 0 lần trực hai ngày liền; 0 lần 2 ca ngày nghỉ trong tuần thường; lượt nghỉ trọn Thứ 6 – Chủ nhật đạt ít nhất 90% mức tối đa (80% khi có xếp loại năng lực); mỗi người ít nhất 3 lượt, chênh nhau không quá 3; không ai quá 6 tuần liền không được nghỉ trọn.</td><td data-label="Kết quả">Đạt. 41/41 và 38/41 lượt nghỉ trọn</td></tr>
+        <tr class="t"><th scope="row">Xếp lại ra bản khác <small><code>reroll_<wbr>gives_<wbr>another_<wbr>valid_<wbr>month</code></small></th><td>Cùng dữ liệu và cùng lần xếp thì ra đúng một lịch. Xếp lại thì ra lịch khác và vẫn hợp lệ.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Bảng đo chất lượng <small><code>quality_<wbr>report</code></small></th><td>Xếp 6 tình huống, mỗi tình huống 3 lần, rồi in các số đo ở mục 7. Đây là bài đo, không chấm đạt hay trượt.</td><td data-label="Kết quả">Bài đo, để riêng</td></tr>
+        <tr class="t"><th scope="row">Thử 84 cách xếp loại năng lực <small><code>rank_<wbr>choices_<wbr>report</code></small></th><td>Thử mọi cách chọn 3 người cần hỗ trợ trong 9 người có mặt, mỗi cách xếp 14 tuần, rồi đếm số cách có trực hai ngày liền và số cách đạt mọi ngưỡng của bài "Các ca của một người được giãn ra". Đây cũng là bài đo, kết quả ở mục 8.2.</td><td data-label="Kết quả">Bài đo, để riêng</td></tr>
+      </tbody>
+
+      <tbody data-group="quan">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Quân số biến động <small>4 bài</small></th></tr>
+        <tr class="t"><th scope="row">Không xếp người đang vắng <small><code>absent_<wbr>person_<wbr>is_<wbr>not_<wbr>scheduled</code></small></th><td>Người nghỉ 04 – 17.01 không bị xếp ca nào trong thời gian đó; tuần nào cũng đủ 7 người trực chính khác nhau; khi về có ca trở lại.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Đổi danh sách cán bộ <small><code>staff_<wbr>change_<wbr>keeps_<wbr>rhythm_<wbr>and_<wbr>levels_<wbr>newcomers</code></small></th><td>Không ai trực chính trùng thứ với tuần liền trước; người mới bắt đầu ở mức trung bình, sai khác không quá 0,1 điểm; người đã rời không còn bị xếp.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Ngày bắt đầu và kết thúc tham gia trực <small><code>service_<wbr>dates_<wbr>keep_<wbr>people_<wbr>listed_<wbr>but_<wbr>off_<wbr>duty</code></small></th><td>Người kết thúc ngày 17.01 vẫn nằm trong danh sách nhưng không bị xếp từ 18.01; người bắt đầu từ 18.01 không bị xếp trước đó; số dư lệch không quá 2,5 điểm.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Đổi quân số giữa tháng <small><code>staff_<wbr>change_<wbr>mid_<wbr>month_<wbr>keeps_<wbr>earlier_<wbr>weeks</code></small></th><td>Đổi người từ tuần 18.01: các tuần trước giữ nguyên từng ô; từ tuần đó người chuyển đi không còn trong lịch, người mới có ca; nhật ký đổi ca của tuần bị xếp lại thì bỏ, của tuần giữ nguyên thì còn.</td><td data-label="Kết quả">Đạt</td></tr>
+      </tbody>
+
+      <tbody data-group="le">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Lễ, năng lực, tăng cường <small>4 bài</small></th></tr>
+        <tr class="t"><th scope="row">Chia đều ca Tết <small><code>holiday_<wbr>shifts_<wbr>are_<wbr>spread_<wbr>evenly_<wbr>on_<wbr>their_<wbr>own_<wbr>ledger</code></small></th><td>Tết 04 – 10.02.2027 có 21 ca cho 9 người có mặt: mỗi người chỉ được 2 hoặc 3 ca.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Ngày nào cũng có người tự chủ tốt <small><code>every_<wbr>day_<wbr>has_<wbr>someone_<wbr>self_<wbr>reliant_<wbr>and_<wbr>the_<wbr>mix_<wbr>is_<wbr>even</code></small></th><td>Với 4 trong 9 người cần hỗ trợ: không ngày nào cả ba người trực đều cần hỗ trợ, và số người cần hỗ trợ mỗi ngày sát tỷ lệ chung.</td><td data-label="Kết quả">Đạt. 43 ngày có 1 người, 20 ngày có 2 người</td></tr>
+        <tr class="t"><th scope="row">Trực tăng cường và sổ phụ <small><code>boost_<wbr>period_<wbr>puts_<wbr>more_<wbr>people_<wbr>on_<wbr>duty_<wbr>and_<wbr>fills_<wbr>the_<wbr>side_<wbr>ledger</code></small></th><td>Tăng cường 50% một tuần: mỗi ngày 4 người trực phụ. Ngày khai 6 người: 5 người trực phụ. Không ai trùng trong ngày; sổ phụ ghi đúng 17 ca tăng cường; người đi công tác 3 ngày được ghi công.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Một hoặc hai người trực phụ <small><code>sub_<wbr>period_<wbr>sets_<wbr>one_<wbr>or_<wbr>two_<wbr>sub_<wbr>duty_<wbr>people_<wbr>per_<wbr>day</code></small></th><td>Giai đoạn một người trực phụ được áp dụng đúng từng ngày; giai đoạn không có ngày kết thúc kéo dài đến khi có giai đoạn khai sau.</td><td data-label="Kết quả">Đạt</td></tr>
+      </tbody>
+
+      <tbody data-group="du-lieu">
+        <tr class="group-row"><th colspan="3" scope="colgroup">Đổi ca, dữ liệu, xuất tệp <small>6 bài</small></th></tr>
+        <tr class="t"><th scope="row">Trực thay và trực trả <small><code>cover_<wbr>creates_<wbr>debt_<wbr>and_<wbr>reschedule_<wbr>reopens_<wbr>or_<wbr>drops_<wbr>it</code></small></th><td>Trực thay tạo khoản cần trực trả; không cho thay nếu người thay đã có ca hôm đó. Xếp lại tuần chứa ca trả thì khoản đó mở lại; xếp lại tuần chứa ca được thay thì khoản đó bị xoá.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Lịch cũ không xếp lại được <small><code>legacy_<wbr>weeks_<wbr>cannot_<wbr>be_<wbr>rescheduled</code></small></th><td>Yêu cầu xếp lại một tuần thuộc lịch cũ bị từ chối, dữ liệu giữ nguyên.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Sao lưu và khôi phục <small><code>backup_<wbr>round_<wbr>trips_<wbr>and_<wbr>rejects_<wbr>other_<wbr>files</code></small></th><td>Sao lưu rồi khôi phục cho lại đúng dữ liệu cũ. Tệp không phải bản sao lưu bị từ chối, không làm mất dữ liệu.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Dữ liệu đi kèm bản cài <small><code>bundled_<wbr>default_<wbr>data_<wbr>is_<wbr>valid_<wbr>and_<wbr>can_<wbr>be_<wbr>scheduled</code></small></th><td>Dữ liệu nhúng trong bản cài hợp lệ và xếp tiếp được đợt kế tiếp.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Xuất Excel <small><code>export_<wbr>writes_<wbr>a_<wbr>workbook</code></small></th><td>Xuất được một tệp Excel có nội dung.</td><td data-label="Kết quả">Đạt</td></tr>
+        <tr class="t"><th scope="row">Lời giải thích khi bấm vào tên <small><code>explains_<wbr>rotation_<wbr>holiday_<wbr>and_<wbr>legacy</code></small></th><td>Lời giải thích nêu đúng điểm ngày lễ, vòng xoay, số dư, ca liền trước, và lượt nghỉ trực chính.</td><td data-label="Kết quả">Đạt</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" id="test-empty" hidden>Không có bài nào khớp. Thử từ khác hoặc chọn "Tất cả".</p>
+</section>
+
+<section id="do-luong" aria-labelledby="h-do-luong">
+  <h2 id="h-do-luong"><span class="no">7</span>Số đo chất lượng</h2>
+  <p>Ngoài đạt hay trượt, phần mềm còn được đo xem lịch tốt đến đâu. Bảng đo xếp 6 tình huống, mỗi tình huống 3 lần với phần ngẫu nhiên khác nhau, rồi lấy trung bình. Vì vậy có số lẻ. Số ở cột "Hiện nay" được đo trên bộ dữ liệu mẫu khi soạn trang này.</p>
+  <ul>
+    <li><b>A.</b> 9 người có mặt (vòng 11 người, 2 người đi học), 14 tuần.</li>
+    <li><b>B.</b> 11 người có mặt, 18 tuần.</li>
+    <li><b>C.</b> Như A, thêm 3 người cần hỗ trợ và một người giảm định mức 15%. Đây chính là cấu hình của bộ dữ liệu mẫu.</li>
+    <li><b>D.</b> Như A, mỗi ngày chỉ 1 người trực phụ từ 04.01.</li>
+    <li><b>E.</b> Như A, có hai tuần trực tăng cường 50%.</li>
+    <li><b>F.</b> Như A, tăng cường ngay trong tháng đầu và một người đi công tác 3 ngày, 5 tuần.</li>
+  </ul>
+  <div class="table-wrap">
+    <table class="stack meters">
+      <caption><span class="cap">Số lượt một người được nghỉ trọn Thứ 6 – Chủ nhật <small>Thanh tô đậm là mức đạt được hiện nay, nền nhạt là mức tối đa có thể. "Lõi cũ" là thuật toán trước khi có mục tiêu nghỉ trọn; số của cột đó đo lúc thiết kế trên một bộ dữ liệu khác cùng quân số, không kèm kho mã.</small></span></caption>
+      <thead><tr><th scope="col">Tình huống</th><th scope="col" class="bar">Hiện nay so với tối đa</th><th scope="col" class="num">Hiện nay</th><th scope="col" class="num">Tối đa</th><th scope="col" class="num">Lõi cũ</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A. 9 người có mặt</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:100%"><i></i></span></td><td class="num" data-label="Hiện nay">41,0</td><td class="num" data-label="Tối đa">41</td><td class="num" data-label="Lõi cũ">4,7</td></tr>
+        <tr><th scope="row">B. 11 người có mặt</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:99.1%"><i></i></span></td><td class="num" data-label="Hiện nay">78,3</td><td class="num" data-label="Tối đa">79</td><td class="num" data-label="Lõi cũ">36,0</td></tr>
+        <tr><th scope="row">C. Có xếp loại năng lực</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:92.7%"><i></i></span></td><td class="num" data-label="Hiện nay">38,0</td><td class="num" data-label="Tối đa">41</td><td class="num" data-label="Lõi cũ">6,0</td></tr>
+        <tr><th scope="row">D. Một người trực phụ</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:98%"><i></i></span></td><td class="num" data-label="Hiện nay">63,7</td><td class="num" data-label="Tối đa">65</td><td class="num" data-label="Lõi cũ">41,0</td></tr>
+        <tr><th scope="row">E. Hai tuần tăng cường</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:100%"><i></i></span></td><td class="num" data-label="Hiện nay">35,0</td><td class="num" data-label="Tối đa">35</td><td class="num" data-label="Lõi cũ">3,0</td></tr>
+        <tr><th scope="row">F. Tăng cường tháng đầu</th><td class="bar" aria-hidden="true"><span class="meter" style="--v:92.2%"><i></i></span></td><td class="num" data-label="Hiện nay">8,3</td><td class="num" data-label="Tối đa">9</td><td class="num" data-label="Lõi cũ">1,0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint sm">Vuốt ngang để xem đủ sáu tình huống.</p>
+  <div class="table-wrap" role="region" aria-label="Bảng số đo đầy đủ của sáu tình huống, cuộn ngang được" tabindex="0">
+    <table class="metrics" id="bang-so-do">
+      <caption><span class="cap">Toàn bộ số đo hiện nay <small>Số lần hoặc số lượt trong cả thời gian thử, trừ hai dòng đầu tính bằng điểm. Càng thấp càng tốt, trừ các dòng về nghỉ trọn.</small></span></caption>
+      <thead><tr><th scope="col">Chỉ số</th><th scope="col" class="num">A</th><th scope="col" class="num">B</th><th scope="col" class="num">C</th><th scope="col" class="num">D</th><th scope="col" class="num">E</th><th scope="col" class="num">F</th></tr></thead>
+      <tbody>
+        <tr class="group-row"><th colspan="7" scope="colgroup"><span class="cap">Công bằng</span></th></tr>
+        <tr><th scope="row">Lệch số dư cộng dồn, người cao nhất trừ người thấp nhất</th><td class="num">1,2</td><td class="num">1,2</td><td class="num">1,6</td><td class="num">1,0</td><td class="num">1,5</td><td class="num">1,7</td></tr>
+        <tr><th scope="row">Lệch lớn nhất trong một đợt riêng lẻ</th><td class="num">2,8</td><td class="num">3,0</td><td class="num">3,8</td><td class="num">2,5</td><td class="num">2,5</td><td class="num">2,5</td></tr>
+        <tr class="group-row"><th colspan="7" scope="colgroup"><span class="cap">Giữ sức</span></th></tr>
+        <tr><th scope="row">Trực hai ngày liền</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">14,0</td><td class="num">7,0</td></tr>
+        <tr><th scope="row">Trực ba ngày liền</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr><th scope="row">Hai ca cách một ngày</th><td class="num">70,0</td><td class="num">56,3</td><td class="num">82,3</td><td class="num">28,0</td><td class="num">119,3</td><td class="num">58,3</td></tr>
+        <tr><th scope="row">Ba ca trong năm ngày</th><td class="num">1,0</td><td class="num">0,3</td><td class="num">6,0</td><td class="num">0</td><td class="num">40,0</td><td class="num">27,3</td></tr>
+        <tr><th scope="row">Một người trực từ 4 ca trong một tuần</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">16,0</td><td class="num">8,3</td></tr>
+        <tr class="group-row"><th colspan="7" scope="colgroup"><span class="cap">Ngày nghỉ và năng lực</span></th></tr>
+        <tr><th scope="row">Một người 2 ca ngày nghỉ trong một tuần thường</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2,0</td><td class="num">1,0</td></tr>
+        <tr><th scope="row">Ngày lệch tỷ lệ năng lực</th><td class="num">0</td><td class="num">0</td><td class="num">1,0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+        <tr class="group-row"><th colspan="7" scope="colgroup"><span class="cap">Nghỉ trọn Thứ 6 – Chủ nhật</span></th></tr>
+        <tr><th scope="row">Số lượt nghỉ trọn</th><td class="num">41,0</td><td class="num">78,3</td><td class="num">38,0</td><td class="num">63,7</td><td class="num">35,0</td><td class="num">8,3</td></tr>
+        <tr><th scope="row">Mức tối đa có thể</th><td class="num">41</td><td class="num">79</td><td class="num">41</td><td class="num">65</td><td class="num">35</td><td class="num">9</td></tr>
+        <tr><th scope="row">Người được ít lượt nhất</th><td class="num">3,7</td><td class="num">6,0</td><td class="num">2,7</td><td class="num">5,0</td><td class="num">3,0</td><td class="num">0,3</td></tr>
+        <tr><th scope="row">Người được nhiều lượt nhất</th><td class="num">5,0</td><td class="num">9,0</td><td class="num">6,0</td><td class="num">8,3</td><td class="num">4,7</td><td class="num">1,0</td></tr>
+        <tr><th scope="row">Chuỗi tuần dài nhất một người không được nghỉ trọn</th><td class="num">4,0</td><td class="num">4,0</td><td class="num">5,3</td><td class="num">4,0</td><td class="num">6,0</td><td class="num">4,7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Đọc bảng này thế nào.</b> Với quân số bình thường (A, B, C, D), không có lần nào một người trực hai ngày liền hay gánh 2 ca ngày nghỉ trong tuần thường, và số lượt nghỉ trọn đạt từ 93% đến 100% mức tối đa. Khi có tăng cường (E, F), số người trực mỗi ngày tăng lên nên các chỉ số giữ sức xấu đi rõ.</p>
+  <p><b>Cái giá của mục tiêu nghỉ trọn.</b> Số đo lúc thiết kế, lõi cũ so với lõi mới trên cùng một bộ dữ liệu, cho thấy ba điều. Số lần "hai ca cách một ngày" tăng (ở A từ 60,3 lên 70,0), vì mỗi cặp Thứ 6 và Chủ nhật là một lần cách một ngày. Ở ba tình huống A, B, C, số dư cộng dồn lệch thêm 0,3 – 0,6 điểm. Ở tình huống C xuất hiện kiểu "ba ca trong năm ngày", trước đó là 0.</p>
+</section>
+
+<section id="gioi-han" aria-labelledby="h-gioi-han">
+  <h2 id="h-gioi-han"><span class="no">8</span>Cảnh báo và giới hạn</h2>
+  <p>Những điều dưới đây là giới hạn thật của phần mềm ở bản này. Biết trước để không hiểu nhầm lịch và không kỳ vọng sai.</p>
+
+  <h3 id="gh-lich"><span class="no">8.1</span>Khi đọc lịch</h3>
+  <ul>
+    <li><b>Một tuần riêng lẻ không đều.</b> Có người 3 ca, có người 1 ca. Muốn biết có công bằng không thì xem số dư cộng dồn ở mục Thống kê, đừng so từng tuần.</li>
+    <li><b>Một người trực cả Thứ 6 lẫn Chủ nhật là chủ ý,</b> để người khác được nghỉ trọn ba ngày (mục 3.6).</li>
+    <li><b>Tuần có ngày lễ rơi vào Thứ 6 không ai nghỉ trọn.</b> Tuần 28.12.2026 – 03.01.2027 là một tuần như vậy.</li>
+    <li><b>Trực chính Thứ 7 rồi Chủ nhật hai tuần liền</b> là hệ quả của kiểu tịnh tiến mà đơn vị đã chọn.</li>
+  </ul>
+
+  <h3 id="gh-thuat-toan"><span class="no">8.2</span>Giới hạn của bài toán và của thuật toán</h3>
+  <div class="note warn">
+    <p><b>Tuần tăng cường 50% chắc chắn có người trực hai ngày liền.</b> Khi 5 trong 9 người phải trực mỗi ngày, hai ngày kề nhau luôn có ít nhất một người trực cả hai, vì 5 + 5 lớn hơn 9. Hai tuần tăng cường liền nhau ở tình huống E buộc phải có ít nhất 13 lần; thuật toán ra 14,0 lần. Ở tình huống F là 7,0 lần.</p>
+  </div>
+  <ul>
+    <li><b>Ba ca trong năm ngày</b> xuất hiện nhiều hơn khi có xếp loại năng lực: 6,0 lần trong 14 tuần ở tình huống C, so với 1,0 lần ở tình huống A. Lịch mẫu tuần 04.01 có một trường hợp (mục 5). Tỷ lệ năng lực mỗi ngày bó hẹp lựa chọn người gánh cặp Thứ 6 và Chủ nhật.</li>
+    <li><b>Chất lượng lịch phụ thuộc vào việc ai được xếp loại cần hỗ trợ.</b> Thử cả 84 cách chọn 3 người cần hỗ trợ trong 9 người có mặt của dữ liệu mẫu, mỗi cách 14 tuần: 80 cách không có lần nào trực hai ngày liền, 4 cách có đúng 1 lần. Số lần ba ca trong năm ngày dao động từ 1 đến 20, số lượt nghỉ trọn từ 35 đến 41 trên mức tối đa 41. Chỉ 26 cách đạt mọi ngưỡng của bài kiểm thử giãn ca ở mục 6. Khi đổi xếp loại năng lực, nên xem lại lịch vừa xếp.</li>
+    <li><b>Lịch tìm được là lịch rất tốt, không chắc là tốt nhất tuyệt đối.</b> Thuật toán tìm gần đúng. Bấm "Xếp lại" có thể ra một bản khác tốt ngang hoặc hơn kém một chút.</li>
+    <li><b>Phần mềm chỉ biết những gì đã khai.</b> Nghỉ phép, công tác, đi học phải khai trước khi xếp. Khai sau thì dùng "Xếp lại từ tuần này" hoặc Đổi ca.</li>
+    <li><b>Xếp lại làm mất các lần đổi ca</b> đã ghi trong những tuần bị xếp lại. Phần mềm có hỏi xác nhận trước.</li>
+    <li><b>Ngưỡng rời vòng là quy ước trong mã:</b> vắng hết các ngày trực chính còn lại của lượt, từ 2 ngày trở lên. Muốn ngưỡng khác thì phải sửa mã, không chỉnh được trong Cài đặt.</li>
+    <li><b>Lịch nghỉ lễ 2027</b> mới khai các ngày lễ chính. Ngày nghỉ bù hoặc nghỉ thêm cần được bổ sung trong Cài đặt khi có thông báo chính thức.</li>
+  </ul>
+
+  <h3 id="gh-kiem-thu"><span class="no">8.3</span>Chỗ kiểm thử chưa phủ</h3>
+  <ul>
+    <li><b>Giao diện chưa có kiểm thử tự động.</b> 33 bài ở mục 6 kiểm phần tính toán. Các nút và màn hình mới chỉ được thử bằng trình duyệt chạy ngầm trong lúc phát triển.</li>
+    <li><b>Ba luật có trong mã nhưng chưa có bài kiểm thử riêng:</b> hai người đổi ca cho nhau, việc từ chối một lần đổi ca làm mất người tự chủ tốt, và thông báo lỗi khi vòng trực chính dưới 7 người.</li>
+    <li><b>Bài kiểm thử giãn ca chỉ canh một cách xếp loại năng lực.</b> Trong 84 cách chọn 3 người cần hỗ trợ, 58 cách vượt ít nhất một ngưỡng của bài đó (mục 8.2).</li>
+    <li><b>Bộ kiểm thử chưa chạy trên Windows.</b> Bản Windows mới được kiểm ở mức khởi động được.</li>
+    <li><b>Hai ngưỡng đã được nới trong quá trình phát triển,</b> và nên được biết: ngưỡng lệch số dư ở bài kiểm thử về năng lực là 2,5 điểm thay vì 2,0, vì lúc đó kiểu tịnh tiến cho kết quả 2,08; ngưỡng số lần "cách một ngày" được nâng lên vì cặp Thứ 6 và Chủ nhật nay là chủ ý.</li>
+    <li><b>Số ở cột "Lõi cũ"</b> của mục 7 và các so sánh trước, sau được đo lúc thiết kế trên bộ dữ liệu của đơn vị, không kèm kho mã. Chúng không đo lại được vì lõi cũ đã bị thay.</li>
+  </ul>
+</section>
+
+<section id="thuat-ngu" aria-labelledby="h-thuat-ngu">
+  <h2 id="h-thuat-ngu"><span class="no">9</span>Thuật ngữ</h2>
+  <dl class="terms">
+    <dt>Trực chính</dt><dd>Người trực ở hàng "Lịch phòng", mỗi ngày một người, đi theo vòng tịnh tiến.</dd>
+    <dt>Trực phụ</dt><dd>Một hoặc hai người trực cùng người trực chính, do thuật toán xếp.</dd>
+    <dt>Tăng cường</dt><dd>Những người trực thêm ngoài số quy định, theo yêu cầu của chỉ huy.</dd>
+    <dt>Đợt</dt><dd>Các tuần trọn vẹn có ngày Thứ 2 nằm trong một tháng. Lịch được xếp mỗi lần một đợt.</dd>
+    <dt>Lượt</dt><dd>Bảy tuần trực chính liền nhau của một người, từ Thứ 2 đến Chủ nhật.</dd>
+    <dt>Rời vòng, dồn hàng</dt><dd>Người vắng dài ngày ra khỏi vòng trực chính; những người phía sau dịch lên một ngày.</dd>
+    <dt>Trực thay</dt><dd>Một người trực hộ một ca. Trong trực chính, người thay là người đang nghỉ lượt.</dd>
+    <dt>Số dư, điểm cộng dồn</dt><dd>Tổng điểm của một người tính từ đầu, là con số thuật toán dùng để cân.</dd>
+    <dt>Ghi công</dt><dd>Phần điểm được cộng cho người đi học, công tác, để khi về không phải trực bù.</dd>
+    <dt>Giảm định mức</dt><dd>Mức giảm 0 – 50% do chỉ huy đặt cho người làm việc nặng nhọc.</dd>
+    <dt>Lễ ngắn, lễ dài</dt><dd>Lễ ngắn chỉ tính 2 điểm. Lễ dài còn có sổ riêng để chia đều số ca.</dd>
+    <dt>Sổ phụ</dt><dd>Sổ ghi số ca tăng cường, ngày công tác, ngày đi học và điểm ghi công của từng người.</dd>
+    <dt>Nghỉ trọn</dt><dd>Không có ca nào trong cả ba ngày Thứ 6, Thứ 7, Chủ nhật của một tuần.</dd>
+    <dt>Chi phí</dt><dd>Một con số tổng hợp mọi điểm chưa tốt của một phương án. Càng thấp càng tốt.</dd>
+    <dt>Tôi luyện mô phỏng</dt><dd>Cách tìm kiếm thử rất nhiều lần đổi chỗ, lúc đầu dễ dãi, về sau khắt khe dần.</dd>
+    <dt>Leo đồi</dt><dd>Bước hoàn thiện cuối: chỉ nhận những lần đổi chỗ làm lịch tốt lên.</dd>
+    <dt>Hạt giống</dt><dd>Con số khởi đầu cho phần ngẫu nhiên. Cùng hạt giống thì ra cùng một lịch.</dd>
+  </dl>
+
+  <h3 id="tn-so-sanh"><span class="no">9.1</span>Các phép so sánh đúng đến đâu</h3>
+  <ul>
+    <li><b>"Người xếp lịch kiên nhẫn".</b> Máy không hiểu hoàn cảnh riêng như ốm đau hay việc gia đình. Nó chỉ cân những gì có trong dữ liệu. Phần đó vẫn cần chỉ huy và chức năng Đổi ca.</li>
+    <li><b>"Nhiệt độ", "tôi luyện".</b> Không có gì nóng lên. Nhiệt độ chỉ là mức sẵn lòng chấp nhận một lần đổi chỗ làm lịch xấu đi.</li>
+    <li><b>"Leo đồi".</b> Thực ra là đi xuống, vì chi phí càng thấp càng tốt. Tên gọi theo thói quen của ngành.</li>
+    <li><b>"Điểm".</b> Không phải điểm thi đua hay khen thưởng. Một người nhiều điểm là người đã gánh nhiều, và sẽ được xếp nhẹ hơn ở đợt sau.</li>
+  </ul>
+</section>
+
+<section id="phu-luc" aria-labelledby="h-phu-luc">
+  <h2 id="h-phu-luc"><span class="no">10</span>Phụ lục kỹ thuật</h2>
+  <div class="table-wrap">
+    <table class="stack">
+      <caption><span class="cap">Những con số chỉnh được và nơi chỉnh</span></caption>
+      <thead><tr><th scope="col">Thông số</th><th scope="col">Đang đặt</th><th scope="col">Chỉnh ở đâu</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Điểm ca cuối tuần</th><td data-label="Đang đặt">1,5</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Điểm ca ngày lễ</th><td data-label="Đang đặt">2</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Mức kế thừa lịch cũ</th><td data-label="Đang đặt">50%</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Kiểu xoay vòng trực chính</th><td data-label="Đang đặt">Tịnh tiến</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Số người trực phụ</th><td data-label="Đang đặt">2, có thể khai giai đoạn 1 người</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Trực tăng cường</th><td data-label="Đang đặt">Chưa khai đợt nào</td><td data-label="Chỉnh ở đâu">Cán bộ &amp; nghỉ phép</td></tr>
+        <tr><th scope="row">Ngày lễ, lễ dài hay lễ ngắn</th><td data-label="Đang đặt">Lịch 2027 ở mục 3.8</td><td data-label="Chỉnh ở đâu">Cài đặt</td></tr>
+        <tr><th scope="row">Xếp loại năng lực, giảm định mức, vắng mặt</th><td data-label="Đang đặt">Theo từng người</td><td data-label="Chỉnh ở đâu">Cán bộ &amp; nghỉ phép</td></tr>
+        <tr><th scope="row">Thang ưu tiên ở mục 3.5</th><td data-label="Đang đặt">11 mức phạt</td><td data-label="Chỉnh ở đâu">Trong mã, đầu tệp <code>scheduler.rs</code></td></tr>
+        <tr><th scope="row">Cường độ tìm kiếm</th><td data-label="Đang đặt">4 lượt × 60.000 bước mỗi tuần, nhiệt độ 12 xuống 0,05</td><td data-label="Chỉnh ở đâu">Trong mã, đầu tệp <code>scheduler.rs</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table class="stack">
+      <caption><span class="cap">Mã nguồn liên quan <small>Đường dẫn tính từ thư mục gốc của dự án.</small></span></caption>
+      <thead><tr><th scope="col">Tệp</th><th scope="col">Chứa gì</th><th scope="col" class="num">Số bài kiểm thử</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>src-tauri/src/scheduler.rs</code></th><td>Luật, vòng trực chính, hàm chi phí, tìm kiếm, số dư</td><td class="num" data-label="Số bài kiểm thử">25</td></tr>
+        <tr><th scope="row"><code>src-tauri/src/lib.rs</code></th><td>Các lệnh của ứng dụng: xếp, xếp lại, đổi ca, sao lưu</td><td class="num" data-label="Số bài kiểm thử">6</td></tr>
+        <tr><th scope="row"><code>src-tauri/src/explain.rs</code></th><td>Lời giải thích khi bấm vào tên</td><td class="num" data-label="Số bài kiểm thử">1</td></tr>
+        <tr><th scope="row"><code>src-tauri/src/excel.rs</code></th><td>Xuất Excel</td><td class="num" data-label="Số bài kiểm thử">1</td></tr>
+        <tr><th scope="row"><code>src-tauri/src/model.rs</code></th><td>Cấu trúc dữ liệu được lưu</td><td class="num" data-label="Số bài kiểm thử">0</td></tr>
+        <tr><th scope="row"><code>docs/thuat-toan.md</code></th><td>Tài liệu kỹ thuật gốc, chi tiết hơn trang này</td><td class="num" data-label="Số bài kiểm thử">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Trang này là một tệp HTML duy nhất, mở bằng trình duyệt và không cần mạng. In ra giấy A4 bằng lệnh in của trình duyệt.</p>
+  <p>Tên người và lịch trong trang lấy từ bộ dữ liệu mẫu đi kèm kho mã. Đó là dữ liệu giả định, không phải người thật hay lịch trực thật.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Mục lục: thu gọn trên màn hình hẹp, đánh dấu mục đang đọc.
+  var toggle = $('.toc-toggle'), list = $('#toc-list'), narrow = window.matchMedia('(max-width: 1023px)');
+  function setToc(open) { list.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); }
+  function syncToc() { setToc(!narrow.matches); }
+  toggle.addEventListener('click', function () { setToc(list.hidden); });
+  list.addEventListener('click', function (e) { if (narrow.matches && e.target.closest('a')) setToc(false); });
+  if (narrow.addEventListener) narrow.addEventListener('change', syncToc);
+  syncToc();
+
+  var links = {};
+  $$('#toc-list a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  // Mục đang đọc là tiêu đề cuối cùng đã lên tới gần mép trên màn hình; đúng cả khi cuộn ngược lên.
+  var toc = $('.toc'), marks = $$('main section[id], main h3[id]').filter(function (el) { return links[el.id]; });
+  var current = null;
+  function spy() {
+    var at = null;
+    for (var i = 0; i < marks.length; i++) {
+      if (marks[i].getBoundingClientRect().top > 120) break;
+      at = marks[i];
+    }
+    if (at && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) at = marks[marks.length - 1];
+    var a = at ? links[at.id] : null;
+    if (a === current) return;
+    if (current) current.removeAttribute('aria-current');
+    if (a) {
+      a.setAttribute('aria-current', 'true');
+      if (!narrow.matches) {
+        var r = a.getBoundingClientRect(), box = toc.getBoundingClientRect();
+        if (r.top < box.top) toc.scrollTop -= box.top - r.top;
+        else if (r.bottom > box.bottom) toc.scrollTop += r.bottom - box.bottom;
+      }
+    }
+    current = a;
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+
+  // Bảng trực chính: chọn một người để tô đường đi của họ.
+  var stair = $('#stair'), path = $('#stair-path');
+  var chips = $$('.chip[data-person]');
+  var dayNames = $$('thead th', stair).slice(1, 8).map(function (th) { return th.querySelector('.d').textContent; });
+  function pick(name) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.person === name)); });
+    $$('[data-p]', stair).forEach(function (el) { el.classList.toggle('is-on', el.dataset.p === name); });
+    var steps = $$('tbody tr', stair).map(function (tr) {
+      var cells = $$('td', tr), at = -1;
+      cells.slice(0, 7).forEach(function (td, i) { if (td.dataset.p === name) at = i; });
+      return at < 0 ? 'nghỉ' : dayNames[at];
+    });
+    path.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = name + ':';
+    path.appendChild(b);
+    path.appendChild(document.createTextNode(' ' + steps.join(' → ') + '.'));
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { pick(c.dataset.person); }); });
+
+  // Bảng kiểm thử: lọc theo nhóm và tìm theo chữ, gõ không dấu cũng được.
+  var q = $('#test-q'), count = $('#test-count'), empty = $('#test-empty'), group = 'all';
+  var bodies = $$('#tests tbody[data-group]'), groupChips = $$('.chip[data-group]');
+  var total = $$('#tests tr.t').length;
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  function applyFilter() {
+    var needle = norm(q.value.trim()), shown = 0;
+    bodies.forEach(function (tb) {
+      var inGroup = group === 'all' || tb.dataset.group === group, visible = 0;
+      $$('tr.t', tb).forEach(function (tr) {
+        var hit = inGroup && (!needle || norm(tr.textContent).indexOf(needle) >= 0);
+        tr.hidden = !hit;
+        if (hit) visible++;
+      });
+      tb.hidden = visible === 0;
+      shown += visible;
+    });
+    count.textContent = 'Đang hiện ' + shown + ' trên ' + total + ' bài.';
+    empty.hidden = shown > 0;
+    $('#tests').closest('.table-wrap').hidden = shown === 0;
+  }
+  groupChips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      group = c.dataset.group;
+      groupChips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+      applyFilter();
+    });
+  });
+  q.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>
